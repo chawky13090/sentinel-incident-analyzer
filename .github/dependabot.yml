@@ -6,6 +6,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Versions majeures exigeant Node.js 22 alors que le projet cible Node.js 20 :
+    # à réévaluer lors de la migration de Node (vitest 5, fast-check 4+).
+    ignore:
+      - dependency-name: vitest
+        update-types: [version-update:semver-major]
+      - dependency-name: '@vitest/*'
+        update-types: [version-update:semver-major]
+      - dependency-name: fast-check
+        update-types: [version-update:semver-major]
     groups:
       outillage:
         patterns: ['*']
