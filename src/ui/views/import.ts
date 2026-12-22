@@ -22,7 +22,8 @@ export function importView(ctx: Ctx): HTMLElement {
     multiple: true,
     accept: '.json,.csv,.tsv,.txt,.log,.ndjson',
     class: 'sr-only',
-    id: 'file-picker'
+    id: 'file-picker',
+    'aria-label': 'Sélectionner des fichiers à importer'
   });
   const run = (files: File[]): void => {
     if (!files.length) return;
@@ -36,8 +37,7 @@ export function importView(ctx: Ctx): HTMLElement {
     {
       class: 'dropzone',
       tabindex: 0,
-      role: 'button',
-      'aria-label': 'Déposer des fichiers ou appuyer sur Entrée pour choisir'
+      role: 'button'
     },
     el('strong', {}, 'Déposez ici vos exports SentinelOne'),
     el('p', {}, 'JSON, CSV, TXT, Indicators, Kill Report, Quarantine Report — plusieurs fichiers à la fois.'),

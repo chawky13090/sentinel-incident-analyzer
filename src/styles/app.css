@@ -31,6 +31,7 @@
   --accent: #5b9be6;
   --accent-fg: #0b1118;
   --danger: #f0645a;
+  --on-danger: #1a0b0a;
   --warn-bg: #3a2a10;
   --warn-fg: #ffd28a;
   --ok: #4cc58a;
@@ -264,7 +265,7 @@ h4 {
 }
 .btn-danger {
   background: var(--danger);
-  color: #fff;
+  color: var(--on-danger, #fff);
   border-color: var(--danger);
 }
 .btn-small {

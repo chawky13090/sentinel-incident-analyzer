@@ -35,6 +35,7 @@ export function timelineView(ctx: Ctx): HTMLElement {
     [['', 'Toutes sévérités'], ...SEVERITIES.map((x) => [x, t.severity[x]] as [string, string])],
     ''
   );
+  sev.setAttribute('aria-label', 'Filtrer par sévérité');
   const inc = input('', 'search', { placeholder: 'Incident (INC-…)', 'aria-label': 'Incident' });
   const out = el('div', {});
   const draw = (): void => {
@@ -152,6 +153,7 @@ export function iocView(ctx: Ctx): HTMLElement {
   if (!a) return emptyState(t.empty);
   const types = [...new Set(a.iocs.map((i) => i.type))].sort();
   const type = select([['', 'Tous types'], ...types.map((x) => [x, x] as [string, string])], '');
+  type.setAttribute('aria-label', 'Filtrer par type d’IOC');
   const out = el('div', {});
   const rows = (): typeof a.iocs => a.iocs.filter((i) => !type.value || i.type === type.value);
   const draw = (): void => {
@@ -170,7 +172,7 @@ export function iocView(ctx: Ctx): HTMLElement {
           { label: 'Occurrences', value: (i) => String(i.occurrences) },
           { label: 'Incidents', value: (i) => i.incidentUids.join(', ') || 'non rattaché' },
           { label: 'Provenance', value: (i) => i.sources.slice(0, 3).map(provText).join(' | ') },
-          { label: '', value: () => '', render: (i) => copyBtn(() => i.value) }
+          { label: 'Copier', value: () => '', render: (i) => copyBtn(() => i.value) }
         ],
         { pageSize: 100 }
       )
@@ -219,7 +221,12 @@ export function mitreView(ctx: Ctx): HTMLElement {
       tactics.set(tac, mm);
     }
   }
-  const matrix = el('div', { class: 'matrix' });
+  const matrix = el('div', {
+    class: 'matrix',
+    tabindex: 0,
+    role: 'region',
+    'aria-label': 'Matrice MITRE ATT&CK (défilement horizontal)'
+  });
   for (const [tac, techs] of tactics) {
     matrix.append(
       el(

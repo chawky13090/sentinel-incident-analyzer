@@ -318,6 +318,7 @@ function shortContents(ctx: Ctx, preselect: string | undefined, privacy: () => P
   const since = input('', 'datetime-local', { 'aria-label': 'Nouveaux éléments depuis' });
   const out = textarea('', 14);
   out.classList.add('mono');
+  out.setAttribute('aria-label', 'Contenu généré (modifiable)');
   const gen = (): void => {
     const inc = a.incidents.find((i) => i.uid === pick.value);
     if (!inc) return;

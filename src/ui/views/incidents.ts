@@ -70,10 +70,12 @@ export function incidentsView(ctx: Ctx, query = ''): HTMLElement {
     [['', 'Toutes sévérités'], ...SEVERITIES.map((x) => [x, t.severity[x]] as [string, string])],
     ''
   );
+  sev.setAttribute('aria-label', 'Filtrer par sévérité');
   const st = select(
     [['', 'Tous statuts'], ...TRIAGE_STATUSES.map((x) => [x, STATUS_LABELS[x]] as [string, string])],
     ''
   );
+  st.setAttribute('aria-label', 'Filtrer par statut');
   const [incLbl, incompleteOnly] = checkbox('Données incomplètes uniquement', false);
   const [dupLbl, hideDup] = checkbox('Masquer les doublons potentiels', false);
   const host = el('div', {});

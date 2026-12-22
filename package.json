@@ -28,6 +28,7 @@
     "validate:exports": "python3 scripts/validate-exports.py"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@cyclonedx/cyclonedx-npm": "7.0.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
@@ -36,6 +37,7 @@
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "eslint-plugin-security": "4.2.1",
+    "fast-check": "5.0.1",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0",
