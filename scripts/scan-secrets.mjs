@@ -1,5 +1,5 @@
 // Détection simple de secrets dans le dépôt (clés, jetons, clés privées, mots de passe en dur).
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const PATTERNS = [
@@ -22,11 +22,14 @@ const SKIP = new Set([
 ]);
 const hits = [];
 function walk(d) {
-  for (const e of readdirSync(d)) {
+  // Type d'entrée fourni par readdir (pas de stat séparé avant lecture) ; liens symboliques ignorés.
+  for (const ent of readdirSync(d, { withFileTypes: true })) {
+    const e = ent.name;
     if (SKIP.has(e)) continue;
     const p = join(d, e);
-    if (statSync(p).isDirectory()) walk(p);
+    if (ent.isDirectory()) walk(p);
     else if (
+      ent.isFile() &&
       /\.(ts|mjs|js|json|md|html|css|csv|txt|py|yml|yaml)$/.test(e) &&
       !e.startsWith('package-lock') &&
       !e.startsWith('sbom')

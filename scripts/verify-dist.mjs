@@ -22,9 +22,9 @@ for (const d of [
 ])
   check(csp.includes(d), `CSP : ${d}`);
 check(!/unsafe-(inline|eval|hashes)/.test(csp), 'CSP : ni unsafe-inline, ni unsafe-eval');
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script[^>]*>/gi)].map((m) => m[1]);
 const outside = html.replace(scripts[0] ?? '', '');
-const styles = [...outside.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+const styles = [...outside.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style[^>]*>/gi)].map((m) => m[1]);
 check(scripts.length === 1 && styles.length === 1, 'Un seul script et une seule feuille de style inline');
 // Comptage insensible à la casse et aux attributs, hors contenu du script : aucun autre <script ...>/<style ...>.
 check(
