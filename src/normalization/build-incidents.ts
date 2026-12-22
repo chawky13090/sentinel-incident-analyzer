@@ -58,8 +58,13 @@ interface Draft {
 }
 
 /** Regroupe les éléments de tableaux "x[i].clé" -> { prefix, items: Map<clé normalisée, champ> }. */
+const ARRAY_ITEMS = new WeakMap<readonly FlatField[], Map<string, Map<string, FlatField>[]>>();
 function arrayItems(fields: readonly FlatField[]): Map<string, Map<string, FlatField>[]> {
+  // Appelé par plusieurs extracteurs sur les mêmes champs d'un enregistrement : calcul unique.
+  const cached = ARRAY_ITEMS.get(fields);
+  if (cached) return cached;
   const out = new Map<string, Map<string, FlatField>[]>();
+  ARRAY_ITEMS.set(fields, out);
   for (const f of fields) {
     const m = /^(.*?)\[(\d+)\]\.([^[\]]+)$/.exec(f.path);
     if (!m) continue;
@@ -545,7 +550,7 @@ function attach(d: Draft, ix: FieldIndex, rec: RawRecord, fields: FlatField[], o
   const src = (p: string): Provenance => ix.source(p);
   d.idx.push(ix);
   d.records.push({ fileId: rec.fileId, index: rec.index });
-  d.fields.push(...fields.map((f) => ({ ...f, source: src(f.path) })));
+  for (const f of fields) d.fields.push({ path: f.path, value: f.value, source: src(f.path) });
   d.processes.push(...arrayProcesses(fields, src, `${d.uid}:r${d.idx.length}`));
   d.indicators.push(...indicatorsFrom(fields, src, ix, false));
   d.mitigations.push(...mitigationsFrom(fields, src, opts));

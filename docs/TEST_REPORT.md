@@ -2,7 +2,7 @@
 
 Exécution : 2026-12-22, poste de développement Linux (Parrot 7), Node.js 20.19.2, Chrome (système), Firefox (Playwright), LibreOffice, poppler-utils, python3-docx, python3-openpyxl. Commande : `npm run ci` — **code de sortie 0**.
 
-Artefact testé : `dist/Sentinel_Incident_Analyzer.html` — SHA-256 `8d1ed4018091c9bced785b690d6c14dc6b7a5a6098e372aee89f12f2b7c85614` (≈ 188 Kio). Build reproductible vérifié (deux builds → empreinte identique).
+Artefact testé : `dist/Sentinel_Incident_Analyzer.html` — SHA-256 `39c1f5a89dd1f6a9e5ea6e85bb787be553498172051ab33f56da56a7fe9d9383` (≈ 188 Kio). Build reproductible vérifié (deux builds → empreinte identique).
 
 ## Synthèse
 

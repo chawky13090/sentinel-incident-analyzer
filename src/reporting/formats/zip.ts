@@ -12,9 +12,29 @@ const CRC_TABLE = (() => {
   return t;
 })();
 
+/** Tables « slicing-by-4 » : 4 octets par itération (résultat identique au calcul octet par octet). */
+const CRC_T = (() => {
+  const t = [CRC_TABLE, new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)] as const;
+  for (let n = 0; n < 256; n++) {
+    let c = CRC_TABLE[n]!;
+    for (let k = 1; k < 4; k++) {
+      c = CRC_TABLE[c & 0xff]! ^ (c >>> 8);
+      t[k]![n] = c;
+    }
+  }
+  return t;
+})();
+
 export function crc32(data: Uint8Array): number {
+  const [t0, t1, t2, t3] = CRC_T;
   let c = 0xffffffff;
-  for (let i = 0; i < data.length; i++) c = CRC_TABLE[(c ^ data[i]!) & 0xff]! ^ (c >>> 8);
+  let i = 0;
+  const end4 = data.length - (data.length % 4);
+  for (; i < end4; i += 4) {
+    c ^= data[i]! | (data[i + 1]! << 8) | (data[i + 2]! << 16) | (data[i + 3]! << 24);
+    c = t3[c & 0xff]! ^ t2[(c >>> 8) & 0xff]! ^ t1[(c >>> 16) & 0xff]! ^ t0[c >>> 24]!;
+  }
+  for (; i < data.length; i++) c = t0[(c ^ data[i]!) & 0xff]! ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;
 }
 

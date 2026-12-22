@@ -20,10 +20,10 @@ export class FieldIndex {
   ) {
     for (const f of fields) {
       if (f.value.trim() === '') continue;
-      const mapped = mapping[normKey(f.path)];
+      const full = normKey(f.path);
+      const mapped = mapping[full];
       if (mapped && !this.manual.has(mapped)) this.manual.set(mapped, f);
       if (f.path.includes('[')) continue;
-      const full = normKey(f.path);
       if (!this.byFull.has(full)) this.byFull.set(full, f);
       const leaf = full.slice(full.lastIndexOf('.') + 1);
       if (!this.byLeaf.has(leaf)) this.byLeaf.set(leaf, f);
@@ -54,7 +54,9 @@ export class FieldIndex {
   }
 
   source(fieldPath: string): Provenance {
-    return { ...this.prov, fieldPath };
+    // Littéral de forme fixe (plus rapide qu'une décomposition « ... » sur de gros volumes).
+    const p = this.prov;
+    return { fileId: p.fileId, fileName: p.fileName, recordIndex: p.recordIndex, fieldPath };
   }
 
   /** Liste les champs canoniques reconnus (pour l'écran d'association). */

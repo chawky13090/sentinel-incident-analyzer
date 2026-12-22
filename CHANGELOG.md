@@ -17,6 +17,9 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique.
 - Attestation de provenance SLSA (Sigstore) et analyse CodeQL `security-extended` (actives si le dépôt est public ou avec l’offre GitHub adéquate).
 - Dependabot (npm et actions GitHub), sans fusion automatique.
 
+### Performances
+- Analyse de 25 000 incidents ≈ 30 % plus rapide (construction des incidents 2,2 s → 0,95 s) ; export XLSX 3,7 s → 2,9 s. Mesures et méthode : `docs/PERFORMANCE.md`.
+
 ### Corrigé
 - Suppression des marques bidirectionnelles implicites U+061C, U+200E, U+200F (liste « Trojan Source ») dans les noms de fichiers affichés, détectée par fuzzing.
 

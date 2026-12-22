@@ -32,8 +32,17 @@ export function flatten(obj: unknown, limits: Limits): { path: string; value: st
 
 /** Normalise un nom de champ pour la comparaison (minuscules, sans séparateurs ni indices). */
 export function normKey(path: string): string {
-  return path
+  const hit = NORM_CACHE.get(path);
+  if (hit !== undefined) return hit;
+  const k = path
     .replace(/\[\d+\]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9.]/g, '');
+  // Les chemins se répètent d'un enregistrement à l'autre : cache borné (vidé à saturation,
+  // pour que des données hostiles aux chemins tous distincts ne fassent pas croître la mémoire).
+  if (NORM_CACHE.size >= NORM_CACHE_MAX) NORM_CACHE.clear();
+  NORM_CACHE.set(path, k);
+  return k;
 }
+const NORM_CACHE_MAX = 20_000;
+const NORM_CACHE = new Map<string, string>();

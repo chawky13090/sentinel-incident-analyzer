@@ -3,7 +3,7 @@
 | # | Limitation | Conséquence | Alternative / atténuation |
 |---|---|---|---|
 | L1 | Les formats d’export SentinelOne n’ont pas pu être validés sur des exports réels (aucune donnée d’entreprise utilisée, comme exigé). Les correspondances de champs sont heuristiques. | Champs possiblement non reconnus ou mal attribués | Provenance affichée, données brutes consultables, association manuelle ; valider sur un export réel anonymisé avant usage |
-| L2 | Pas de Web Worker (contrainte `file://` + CSP `worker-src 'none'`). | L’analyse de ~25 000 incidents bloque l’interface ~3–4 s | Import par fichier avec progression et annulation ; limites configurables |
+| L2 | Pas de Web Worker (contrainte `file://` + CSP `worker-src 'none'`). | L’analyse de ~25 000 incidents bloque l’interface ~2,5 s | Import par fichier avec progression et annulation ; limites configurables |
 | L3 | La sévérité n’est affichée que si la source fournit un champ interprétable. | « Non renseignée » fréquente sur certains exports | Volontaire : aucune sévérité inventée |
 | L4 | Identification des agents IA par correspondance textuelle. | Faux positifs/négatifs possibles | Information « déduite », vérification humaine |
 | L5 | Référentiel MITRE local réduit à 39 techniques. | Techniques fournies par la source hors sous-ensemble affichées « Hors référentiel local » (identifiant conservé) | Extension du fichier `attack-subset.ts` |
