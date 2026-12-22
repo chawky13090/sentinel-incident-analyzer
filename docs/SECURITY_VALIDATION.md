@@ -1,6 +1,6 @@
 # Rapport de validation sécurité
 
-Date : 2026-12-22 — version 1.0.0 — artefact SHA-256 `501636f316bdfa690f25a702f480274af20837d869caf2a0ec517d4325cff370`.
+Date : 2026-12-22 — version 1.0.0 — artefact SHA-256 `8d1ed4018091c9bced785b690d6c14dc6b7a5a6098e372aee89f12f2b7c85614`.
 
 > Revue interne réalisée par l’équipe projet. **Ne constitue ni une certification, ni un audit indépendant, ni une autorisation de déploiement.**
 

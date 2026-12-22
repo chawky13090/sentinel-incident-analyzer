@@ -133,6 +133,65 @@
   "components": [
     {
       "type": "library",
+      "name": "playwright",
+      "group": "@axe-core",
+      "version": "4.14.1",
+      "bom-ref": "sentinel-incident-analyzer@1.0.0|@axe-core/playwright@4.14.1",
+      "description": "Provides a method to inject and analyze web pages using axe",
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40axe-core/playwright@4.14.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@axe-core/playwright/-/playwright-4.14.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7123758a3ad62e794ea1fdb6b0f37846d5864a83e9b7b1b3395c8e2a89b28673eccb57cf36845d0622405338ae091b3c2a82b9d242ae7e231416dee2b40bb03a"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        },
+        {
+          "url": "https://github.com/dequelabs/axe-core-npm/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/dequelabs/axe-core-npm.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/dequelabs/axe-core-npm#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=22.12.0"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@axe-core/playwright"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "helper-string-parser",
       "group": "@babel",
       "version": "7.29.20",
@@ -4022,6 +4081,64 @@
     },
     {
       "type": "library",
+      "name": "axe-core",
+      "version": "4.14.1",
+      "bom-ref": "sentinel-incident-analyzer@1.0.0|axe-core@4.14.1",
+      "description": "Accessibility engine for automated Web UI testing",
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/axe-core@4.14.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/axe-core/-/axe-core-4.14.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "1477dafa598d8d065f273d6af302aa203c02e83131707b7fa648cd41bd3d6b734f8c22a0dab86ee6a6f64b8afbe804b214d36db85a2826965edfb3a0b9d546b5"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        },
+        {
+          "url": "https://github.com/dequelabs/axe-core/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/dequelabs/axe-core.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://www.deque.com/axe/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=4"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/axe-core"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "balanced-match",
       "version": "4.0.4",
       "bom-ref": "sentinel-incident-analyzer@1.0.0|balanced-match@4.0.4",
@@ -5346,6 +5463,65 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/expect-type"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fast-check",
+      "version": "3.23.2",
+      "bom-ref": "sentinel-incident-analyzer@1.0.0|fast-check@3.23.2",
+      "author": "Nicolas DUBIEN",
+      "description": "Property based testing framework for JavaScript (like QuickCheck)",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/fast-check@3.23.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/fast-check/-/fast-check-3.23.2.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "879fb53b3cdf082dc47fb55bb4a75cbfbcecb2d510c140e5629513be3794b0902cb0f80b9fb4336dba0fb4be6ba34e0cab4acf3ac33397bab98486d1b36c03d4"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        },
+        {
+          "url": "https://github.com/dubzzz/fast-check/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/dubzzz/fast-check.git#packages/fast-check",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\" and \"repository.directory\""
+        },
+        {
+          "url": "https://fast-check.dev/",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:constraint:engine:node",
+          "value": ">=8.0.0"
+        },
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/fast-check"
         }
       ]
     },
@@ -8575,6 +8751,61 @@
     },
     {
       "type": "library",
+      "name": "pure-rand",
+      "version": "6.1.0",
+      "bom-ref": "sentinel-incident-analyzer@1.0.0|pure-rand@6.1.0",
+      "author": "Nicolas DUBIEN",
+      "description": " Pure random number generator written in TypeScript",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/pure-rand@6.1.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/pure-rand/-/pure-rand-6.1.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "6d559ac2fa19a01629a7ac88a10b505c76639b3df94525479d439379f97c55c8ebf2c9d33d8d709e948f3167a4705c1bc48ea0b664fbad260f16fcfbd6576238"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        },
+        {
+          "url": "https://github.com/dubzzz/pure-rand/issues",
+          "type": "issue-tracker",
+          "comment": "as detected from PackageJson property \"bugs.url\""
+        },
+        {
+          "url": "git+https://github.com/dubzzz/pure-rand.git",
+          "type": "vcs",
+          "comment": "as detected from PackageJson property \"repository.url\""
+        },
+        {
+          "url": "https://github.com/dubzzz/pure-rand#readme",
+          "type": "website",
+          "comment": "as detected from PackageJson property \"homepage\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/pure-rand"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "qified",
       "version": "0.13.4",
       "bom-ref": "sentinel-incident-analyzer@1.0.0|qified@0.13.4",
@@ -10579,6 +10810,7 @@
     {
       "ref": "sentinel-incident-analyzer@1.0.0",
       "dependsOn": [
+        "sentinel-incident-analyzer@1.0.0|@axe-core/playwright@4.14.1",
         "sentinel-incident-analyzer@1.0.0|@cyclonedx/cyclonedx-npm@7.0.1",
         "sentinel-incident-analyzer@1.0.0|@eslint/js@10.0.1",
         "sentinel-incident-analyzer@1.0.0|@playwright/test@1.66.1",
@@ -10587,10 +10819,18 @@
         "sentinel-incident-analyzer@1.0.0|esbuild@0.28.2",
         "sentinel-incident-analyzer@1.0.0|eslint-plugin-security@4.2.1",
         "sentinel-incident-analyzer@1.0.0|eslint@10.17.0",
+        "sentinel-incident-analyzer@1.0.0|fast-check@3.23.2",
         "sentinel-incident-analyzer@1.0.0|prettier@3.10.3",
         "sentinel-incident-analyzer@1.0.0|typescript-eslint@8.77.0",
         "sentinel-incident-analyzer@1.0.0|typescript@6.0.3",
         "sentinel-incident-analyzer@1.0.0|vitest@4.1.12"
+      ]
+    },
+    {
+      "ref": "sentinel-incident-analyzer@1.0.0|@axe-core/playwright@4.14.1",
+      "dependsOn": [
+        "sentinel-incident-analyzer@1.0.0|axe-core@4.14.1",
+        "sentinel-incident-analyzer@1.0.0|playwright-core@1.66.1"
       ]
     },
     {
@@ -11003,6 +11243,9 @@
       ]
     },
     {
+      "ref": "sentinel-incident-analyzer@1.0.0|axe-core@4.14.1"
+    },
+    {
       "ref": "sentinel-incident-analyzer@1.0.0|balanced-match@4.0.4"
     },
     {
@@ -11141,6 +11384,12 @@
     },
     {
       "ref": "sentinel-incident-analyzer@1.0.0|expect-type@1.4.0"
+    },
+    {
+      "ref": "sentinel-incident-analyzer@1.0.0|fast-check@3.23.2",
+      "dependsOn": [
+        "sentinel-incident-analyzer@1.0.0|pure-rand@6.1.0"
+      ]
     },
     {
       "ref": "sentinel-incident-analyzer@1.0.0|fast-deep-equal@3.1.3"
@@ -11402,6 +11651,9 @@
     },
     {
       "ref": "sentinel-incident-analyzer@1.0.0|punycode@2.3.1"
+    },
+    {
+      "ref": "sentinel-incident-analyzer@1.0.0|pure-rand@6.1.0"
     },
     {
       "ref": "sentinel-incident-analyzer@1.0.0|qified@0.13.4",

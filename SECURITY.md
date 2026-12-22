@@ -38,4 +38,4 @@ La CSP est délivrée par `<meta http-equiv>` (pas de serveur). Les directives `
 
 ## Revue des avertissements ESLint de sécurité
 
-`security/detect-unsafe-regex` signale 11 expressions (heuristique). Chacune a été revue : aucune ne comporte de quantificateurs imbriqués sur un même motif ambigu ; toutes opèrent sur des entrées tronquées (≤ 64 caractères pour les horodatages, ≤ 8 192 ou 16 384 ailleurs). Les tests `tests/security` « coût borné » mesurent le temps sur des entrées adverses (< 2 s pour l’ensemble).
+`security/detect-unsafe-regex` signale 11 expressions (heuristique). Chacune a été revue : aucune ne comporte de quantificateurs imbriqués sur un même motif ambigu ; toutes opèrent sur des entrées tronquées (≤ 64 caractères pour les horodatages, ≤ 8 192 ou 16 384 ailleurs). Les tests `tests/security` « coût borné » mesurent le temps sur des entrées adverses (bornes de test : 5 s et 3 s, larges car un ReDoS est exponentiel ; mesures réelles ≪ 1 s).

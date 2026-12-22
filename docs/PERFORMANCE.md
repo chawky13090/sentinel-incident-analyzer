@@ -10,7 +10,7 @@ Dernier relevé (Node.js 20.19, V8, poste de développement) :
 | 10 000 | 5,3 Mo | ~75 ms | ~1,2 s | ~1,4 s (3,3 Mo) |
 | 25 000 | 13,3 Mo | ~0,2 s | ~3,3–3,7 s | ~4,2 s (7,8 Mo) |
 
-Anti-ReDoS : 7 entrées adverses de 30 000 à 50 000 caractères analysées par toutes les règles en < 2 s au total ; extraction d’IOC < 1 s.
+Anti-ReDoS : 7 entrées adverses de 30 000 à 50 000 caractères analysées par toutes les règles sous les bornes de test (5 s règles, 3 s IOC ; un ReDoS est exponentiel).
 
 ## Interprétation
 

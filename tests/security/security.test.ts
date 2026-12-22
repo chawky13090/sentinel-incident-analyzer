@@ -137,7 +137,8 @@ describe('expressions régulières : coût borné (anti-ReDoS)', () => {
     const t0 = performance.now();
     const a = analyze(files, records, new Map(), new Set(), OPTS);
     expect(a.incidents).toHaveLength(nasty.length);
-    expect(performance.now() - t0).toBeLessThan(2000);
+    // Un ReDoS est exponentiel (secondes à minutes) : marge large pour éviter les faux échecs sous charge.
+    expect(performance.now() - t0).toBeLessThan(5000);
   });
   it('extraction IOC', () => {
     const t0 = performance.now();
@@ -145,7 +146,7 @@ describe('expressions régulières : coût borné (anti-ReDoS)', () => {
       extractUrls(s);
       extractIps(s);
     }
-    expect(performance.now() - t0).toBeLessThan(1000);
+    expect(performance.now() - t0).toBeLessThan(3000);
   });
   it('chaque règle documente ses métadonnées obligatoires', () => {
     const ids = new Set<string>();

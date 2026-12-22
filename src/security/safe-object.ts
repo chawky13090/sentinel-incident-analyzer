@@ -10,10 +10,16 @@ export function dict<T = unknown>(): Record<string, T> {
   return Object.create(null) as Record<string, T>;
 }
 
-/** Supprime les caractères de contrôle (hors \t \n \r) et les séparateurs bidirectionnels trompeurs. */
+/**
+ * Supprime les caractères de contrôle (hors \t \n \r) et les caractères de contrôle bidirectionnel
+ * (liste « Trojan Source », CVE-2021-42574 : U+061C, U+200E-200F, U+202A-202E, U+2066-2069).
+ */
 export function stripControlChars(s: string): string {
-  // eslint-disable-next-line no-control-regex
-  return s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, '�');
+  return s.replace(
+    // eslint-disable-next-line no-control-regex
+    /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g,
+    '\uFFFD'
+  );
 }
 
 /** Tronque une chaîne en signalant la troncature. */
