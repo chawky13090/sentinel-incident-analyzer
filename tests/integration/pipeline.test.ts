@@ -13,7 +13,7 @@ describe('pipeline sur le jeu synthétique', () => {
       'threats-csv',
       'text'
     ]);
-    expect(analysis.incidents.length).toBe(51);
+    expect(analysis.incidents.length).toBe(61);
     expect(files.every((f) => /^[0-9a-f]{64}$/.test(f.sha256))).toBe(true);
   });
 
@@ -46,7 +46,7 @@ describe('pipeline sur le jeu synthétique', () => {
     const { analysis } = await demo();
     expect(analysis.recurrences.some((r) => r.basis === 'hash' && r.days.length >= 2)).toBe(true);
     const sl = analysis.correlations.find((c) => c.kind === 'storyline' && c.key === 'sl-demo-bbb2');
-    expect(sl?.incidentUids.length).toBe(2);
+    expect(sl?.incidentUids.length).toBe(3);
     expect(analysis.correlations.some((c) => c.kind === 'time-proximity')).toBe(true);
   });
 
@@ -80,8 +80,8 @@ describe('pipeline sur le jeu synthétique', () => {
 
   it('calcule les statistiques à partir des données', async () => {
     const { analysis } = await demo();
-    expect(analysis.stats.incidents).toBe(51);
-    expect(analysis.stats.bySeverity.critical).toBe(2);
+    expect(analysis.stats.incidents).toBe(61);
+    expect(analysis.stats.bySeverity.critical).toBe(3);
     expect(analysis.stats.killed).toBeGreaterThan(0);
   });
 });

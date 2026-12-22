@@ -1067,3 +1067,43 @@ svg.chart {
     overflow-y: auto;
   }
 }
+/* Priorités de traitement et fiches de menace. */
+.prio {
+  font-family: var(--mono);
+}
+.prio-p1 {
+  color: var(--crit);
+}
+.prio-p2 {
+  color: var(--high);
+}
+.prio-p3 {
+  color: var(--med);
+}
+.prio-p4 {
+  color: var(--muted);
+}
+.threat-sheet {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  background: var(--panel2);
+}
+.threat-sheet summary {
+  cursor: pointer;
+  padding: 2px 0;
+}
+.threat-sheet h4 {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.threat-sheet ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.recap {
+  line-height: 1.6;
+  white-space: pre-wrap;
+}

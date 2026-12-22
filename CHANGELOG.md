@@ -4,6 +4,14 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique.
 
 ## [Non publié]
 
+### Ajouté — Classification des menaces
+- 35 nouvelles règles (SIA-R014 à SIA-R048) : reconnaissance, AD, Kerberos, SAM/NTDS, vol de navigateurs, élévation de privilèges, persistance Windows/Unix, neutralisation des défenses, effacement de journaux, injection/AMSI, LOLBins, shell inversé, web shell, mouvement latéral, RMM, tunnels, C2, exfiltration, collecte, rançongiciel, wiper, mineur, PUP, outils offensifs, ver.
+- Référentiel MITRE ATT&CK local étendu à 135 techniques ; 13 tactiques couvertes.
+- Taxonomie de 21 familles de menaces, chacune avec définition, fonctionnement, impacts, artefacts, vérifications, questions et traitement.
+- Qualification déduite par incident (famille, confiance, gravité estimée, priorité P1–P4, justification) et récapitulatif rédigé.
+- Vue « Menaces », onglet « Menace », colonnes Priorité/Menace, section dédiée dans les rapports, feuille XLSX « Menaces ».
+- 10 scénarios de démonstration synthétiques supplémentaires ; docs/THREAT_FAMILIES.md généré.
+
 ### Sécurité
 - Trusted Types imposés par la CSP (`require-trusted-types-for 'script'`, aucune politique autorisée) : les puits DOM dangereux sont refusés par le navigateur.
 

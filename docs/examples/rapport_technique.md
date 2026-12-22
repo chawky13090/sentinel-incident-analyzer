@@ -31,6 +31,41 @@
 | Qualification (manuelle) | Nouveau |
 | Référence Jira | Information indisponible |
 
+### Qualification de la menace et récapitulatif
+
+Qualification déduite (classification de la source et comportements relevés) : à confirmer par l’analyste.
+
+| Élément | Valeur |
+|---|---|
+| Famille de menace | Hameçonnage (pièce jointe ou lien) |
+| Familles secondaires | Chargeur / dropper / cheval de Troie, Attaque sans fichier / détournement d’outils système |
+| Confiance | moyenne |
+| Gravité estimée | Moyenne |
+| Priorité de traitement | P2 — Sévérité élevée indiquée par la source |
+
+#### Justification
+
+- Famille retenue : Hameçonnage (pièce jointe ou lien) (score 5, suivante : Chargeur / dropper / cheval de Troie 4).
+- SIA-R006 — Application bureautique lançant un interpréteur
+- La classification de la source ne désigne pas de famille connue : qualification fondée sur les comportements.
+
+#### Récapitulatif
+
+Le 2026-11-03T08:14:00.000Z, SentinelOne a signalé « Document Office lançant PowerShell encodé » (sévérité élevée) sur le poste LAB-WS-001, utilisateur LAB\\demo.user01. Chaîne de processus observée : powershell.exe. Comportements relevés par les règles locales (5) : exécution powershell observée ; arguments encodés ou obfusqués ; exécution depuis un répertoire temporaire ou de téléchargement ; application bureautique lançant un interpréteur ; téléchargement ou communication réseau en ligne de commande. Qualification déduite : Hameçonnage (pièce jointe ou lien) (confiance moyenne), priorité P2. Charge reçue par courriel ou message : document piégé, archive, image disque, raccourci ou script. Actions SentinelOne documentées : kill (success), quarantine (success). À vérifier en priorité : Courriel d’origine (expéditeur, autres destinataires) ; Clic sur un lien, saisie d’identifiants. Ce récapitulatif est une aide à l’analyse : il ne constitue pas une conclusion.
+
+#### Fiche : Hameçonnage (pièce jointe ou lien)
+
+Charge reçue par courriel ou message : document piégé, archive, image disque, raccourci ou script.
+
+Fonctionnement : L’utilisateur ouvre une pièce jointe ; une macro ou un fichier .lnk/.iso/.hta lance un interpréteur qui télécharge la suite.
+
+| Élément | Valeur |
+|---|---|
+| Impacts possibles | Accès initial de l’attaquant ; Autres destinataires potentiellement visés |
+| Éléments à vérifier | Courriel d’origine (expéditeur, autres destinataires) ; Clic sur un lien, saisie d’identifiants ; Suite de la chaîne d’exécution |
+| Questions d’investigation | D’autres collaborateurs ont-ils reçu le même message ? ; L’utilisateur a-t-il saisi un mot de passe ? |
+| Traitement | Appliquer la procédure de réponse à incident de l’entreprise et escalader selon la matrice de criticité. Ne jamais désactiver l’agent, créer d’exclusion ni lever une quarantaine sans validation formelle de l’équipe sécurité. Signaler le message selon la procédure anti-hameçonnage de l’entreprise. |
+
 ### Contexte
 
 | Élément | Valeur |
@@ -108,12 +143,12 @@ Un comportement signalé par une règle locale ne constitue pas une preuve de co
 
 | Type | Valeur (non active) | Nature | Incidents |
 |---|---|---|---|
-| path | C:\\Windows\\System32\\cmd.exe | Fait observé | 2 |
-| path | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | Fait observé | 2 |
-| process | cmd.exe | Fait observé | 2 |
-| process | powershell.exe | Fait observé | 2 |
-| sha1 | ce3532b7a61cb7a2c1f9c71e98cc3bbea39994d7 | Fait observé | 2 |
-| sha256 | ce3532b7a61cb7a2c1f9c71e98cc3bbea39994d742d3b8e628cd178fe328fec6 | Fait observé | 2 |
+| path | C:\\Windows\\System32\\cmd.exe | Fait observé | 4 |
+| process | cmd.exe | Fait observé | 4 |
+| path | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | Fait observé | 3 |
+| process | powershell.exe | Fait observé | 3 |
+| sha1 | ce3532b7a61cb7a2c1f9c71e98cc3bbea39994d7 | Fait observé | 3 |
+| sha256 | ce3532b7a61cb7a2c1f9c71e98cc3bbea39994d742d3b8e628cd178fe328fec6 | Fait observé | 3 |
 | domain | payload\[.\]example\[.\]test | Information déduite | 1 |
 | filename | upd.exe | Information déduite | 1 |
 | ipv4 | 192.0.2.11 | Fait observé | 1 |
@@ -127,10 +162,10 @@ Un comportement signalé par une règle locale ne constitue pas une preuve de co
 
 | Justification | Confiance | Incidents liés | Limites |
 |---|---|---|---|
-| Même empreinte de fichier (2 incidents). | high | INC-00002 | Un même binaire légitime (outil commun) peut apparaître sur de nombreux postes. |
-| Même empreinte de fichier (2 incidents). | high | INC-00002 | Un même binaire légitime (outil commun) peut apparaître sur de nombreux postes. |
-| Même chemin de fichier ou d’exécutable (2 incidents). | medium | INC-00002 | Un chemin identique ne garantit pas un contenu identique. |
-| Même chemin de fichier ou d’exécutable (2 incidents). | medium | INC-00003 | Un chemin identique ne garantit pas un contenu identique. |
+| Même empreinte de fichier (3 incidents). | high | INC-00002, INC-00018 | Un même binaire légitime (outil commun) peut apparaître sur de nombreux postes. |
+| Même empreinte de fichier (3 incidents). | high | INC-00002, INC-00018 | Un même binaire légitime (outil commun) peut apparaître sur de nombreux postes. |
+| Même chemin de fichier ou d’exécutable (3 incidents). | medium | INC-00002, INC-00018 | Un chemin identique ne garantit pas un contenu identique. |
+| Même chemin de fichier ou d’exécutable (4 incidents). | medium | INC-00003, INC-00012, INC-00019 | Un chemin identique ne garantit pas un contenu identique. |
 
 ### Techniques MITRE ATT&CK
 
@@ -177,10 +212,10 @@ Aucune conclusion rédigée par l’analyste.
 
 | Fichier | SHA-256 | Enregistrements |
 |---|---|---|
-| demo\_threats.json | eef61d79c814f42530c939a6aa78d877d36f2114faa9fd8ae98006369ce1c545 | \#1 |
+| demo\_threats.json | b4db18d9a0b94cfd7e530016312b3b338d012753f4f4b8a3797ef50645fd6e79 | \#1 |
 | demo\_indicators.json | 207be51b74b9656510269b5de773ff125761aaab8395d300db6867461738d028 | \#1 |
-| demo\_kill\_report.csv | 8c18bd4c88ee63af154e9d89694f8efbc5fca8fd87307888ae09a4cf3187e0cb | \#1 |
-| demo\_quarantine\_report.csv | 56c04f2f1e49e5c2825681b5204e03bd1288af3fd45f4a959b699b2126c4fdeb | \#1 |
+| demo\_kill\_report.csv | 32ae0e7d82f080f7965d5575d5e24cc06343d71b1506768bb5b085906697acc9 | \#1 |
+| demo\_quarantine\_report.csv | 78bbc78fe3a8fba9fe7ff1d4da2150069b0904ad515a564fb6afefa1bde7accb | \#1 |
 
 *Données brutes (extrait)*
 
@@ -275,6 +310,42 @@ Aucune conclusion rédigée par l’analyste.
 | Qualification (manuelle) | Nouveau |
 | Référence Jira | Information indisponible |
 
+### Qualification de la menace et récapitulatif
+
+Qualification déduite (classification de la source et comportements relevés) : à confirmer par l’analyste.
+
+| Élément | Valeur |
+|---|---|
+| Famille de menace | Activité d’un assistant ou agent IA |
+| Familles secondaires | Chargeur / dropper / cheval de Troie |
+| Confiance | élevée |
+| Gravité estimée | Moyenne |
+| Priorité de traitement | P3 — Sévérité moyenne indiquée par la source |
+
+#### Justification
+
+- Famille retenue : Activité d’un assistant ou agent IA (score 6, suivante : Chargeur / dropper / cheval de Troie 2).
+- SIA-R009 — Implication d’un assistant ou agent IA
+- SIA-R010 — Agent IA lançant un interpréteur de commandes
+- La classification de la source ne désigne pas de famille connue : qualification fondée sur les comportements.
+
+#### Récapitulatif
+
+Le 2026-11-05T14:02:00.000Z, SentinelOne a signalé « Agent de développement IA exécutant des commandes shell » (sévérité moyenne) sur le poste LAB-DEV-007, utilisateur LAB\\demo.dev02. Chaîne de processus observée : powershell.exe. Comportements relevés par les règles locales (4) : exécution powershell observée ; téléchargement ou communication réseau en ligne de commande ; implication d’un assistant ou agent ia ; agent ia lançant un interpréteur de commandes. Qualification déduite : Activité d’un assistant ou agent IA (confiance élevée), priorité P3. Commandes exécutées par un assistant ou agent IA (Claude, ChatGPT, Copilot, Cursor…) au nom de l’utilisateur. Actions SentinelOne documentées : kill (success). À vérifier en priorité : Demande initiale de l’utilisateur ; Usage autorisé de l’outil IA. Ce récapitulatif est une aide à l’analyse : il ne constitue pas une conclusion.
+
+#### Fiche : Activité d’un assistant ou agent IA
+
+Commandes exécutées par un assistant ou agent IA (Claude, ChatGPT, Copilot, Cursor…) au nom de l’utilisateur.
+
+Fonctionnement : L’agent lance des interpréteurs et des outils de développement ; une action peut être demandée par l’utilisateur ou induite par un contenu piégé (injection de prompt).
+
+| Élément | Valeur |
+|---|---|
+| Impacts possibles | Actions non souhaitées sur le poste ou le code ; Fuite de données vers un service externe |
+| Éléments à vérifier | Demande initiale de l’utilisateur ; Usage autorisé de l’outil IA ; Fichiers ou données manipulés |
+| Questions d’investigation | L’action correspondait-elle à la demande de l’utilisateur ? ; Un contenu externe a-t-il pu orienter l’agent ? |
+| Traitement | Documenter le contexte dans l’onglet « Agent IA » et appliquer la politique d’usage de l’IA de l’entreprise. |
+
 ### Contexte
 
 | Élément | Valeur |
@@ -336,13 +407,13 @@ Un comportement signalé par une règle locale ne constitue pas une preuve de co
 
 | Type | Valeur (non active) | Nature | Incidents |
 |---|---|---|---|
+| path | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | Fait observé | 3 |
+| process | powershell.exe | Fait observé | 3 |
+| sha1 | ce3532b7a61cb7a2c1f9c71e98cc3bbea39994d7 | Fait observé | 3 |
+| sha256 | ce3532b7a61cb7a2c1f9c71e98cc3bbea39994d742d3b8e628cd178fe328fec6 | Fait observé | 3 |
+| filename | powershell.exe | Information déduite | 2 |
 | ipv4 | 192.0.2.27 | Fait observé | 2 |
-| path | C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe | Fait observé | 2 |
-| process | powershell.exe | Fait observé | 2 |
-| sha1 | ce3532b7a61cb7a2c1f9c71e98cc3bbea39994d7 | Fait observé | 2 |
-| sha256 | ce3532b7a61cb7a2c1f9c71e98cc3bbea39994d742d3b8e628cd178fe328fec6 | Fait observé | 2 |
 | domain | registry\[.\]example\[.\]org | Information déduite | 1 |
-| filename | powershell.exe | Information déduite | 1 |
 | path | C:\\Users\\demo.dev02\\AppData\\Local\\AnthropicClaude\\claude.exe | Fait observé | 1 |
 | process | claude.exe | Fait observé | 1 |
 | url | hxxps://registry\[.\]example\[.\]org/pkg\[.\]tgz | Information déduite | 1 |
@@ -351,9 +422,9 @@ Un comportement signalé par une règle locale ne constitue pas une preuve de co
 
 | Justification | Confiance | Incidents liés | Limites |
 |---|---|---|---|
-| Même empreinte de fichier (2 incidents). | high | INC-00001 | Un même binaire légitime (outil commun) peut apparaître sur de nombreux postes. |
-| Même empreinte de fichier (2 incidents). | high | INC-00001 | Un même binaire légitime (outil commun) peut apparaître sur de nombreux postes. |
-| Même chemin de fichier ou d’exécutable (2 incidents). | medium | INC-00001 | Un chemin identique ne garantit pas un contenu identique. |
+| Même empreinte de fichier (3 incidents). | high | INC-00001, INC-00018 | Un même binaire légitime (outil commun) peut apparaître sur de nombreux postes. |
+| Même empreinte de fichier (3 incidents). | high | INC-00001, INC-00018 | Un même binaire légitime (outil commun) peut apparaître sur de nombreux postes. |
+| Même chemin de fichier ou d’exécutable (3 incidents). | medium | INC-00001, INC-00018 | Un chemin identique ne garantit pas un contenu identique. |
 | Même utilisateur (2 incidents). | low | INC-00003 | Corrélation faible : un utilisateur peut être concerné par des incidents sans lien. |
 | 2 incidents sur le poste « lab-dev-007 » à moins de 15 min d’intervalle. | medium | INC-00003 | La proximité temporelle seule ne démontre pas de lien causal. |
 
@@ -395,8 +466,8 @@ Aucune conclusion rédigée par l’analyste.
 
 | Fichier | SHA-256 | Enregistrements |
 |---|---|---|
-| demo\_threats.json | eef61d79c814f42530c939a6aa78d877d36f2114faa9fd8ae98006369ce1c545 | \#2 |
-| demo\_kill\_report.csv | 8c18bd4c88ee63af154e9d89694f8efbc5fca8fd87307888ae09a4cf3187e0cb | \#2 |
+| demo\_threats.json | b4db18d9a0b94cfd7e530016312b3b338d012753f4f4b8a3797ef50645fd6e79 | \#2 |
+| demo\_kill\_report.csv | 32ae0e7d82f080f7965d5575d5e24cc06343d71b1506768bb5b085906697acc9 | \#2 |
 
 *Données brutes (extrait)*
 

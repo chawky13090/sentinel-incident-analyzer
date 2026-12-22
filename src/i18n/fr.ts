@@ -5,6 +5,7 @@ export const fr = {
     dashboard: 'Tableau de bord',
     import: 'Importation',
     incidents: 'Incidents',
+    threats: 'Menaces',
     timeline: 'Chronologie',
     correlation: 'Corrélations',
     iocs: 'IOC',

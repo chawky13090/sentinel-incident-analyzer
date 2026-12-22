@@ -1,3 +1,4 @@
+import { familyById, type FamilyId } from '../threats/taxonomy';
 import type { Analysis } from '../application/analyze';
 import type { Ioc, SourceFile, Triage } from '../domain/types';
 import { techniqueById } from '../mitre/attack-subset';
@@ -27,6 +28,9 @@ export function incidentSheet(
       'Horodatage source',
       'Détection',
       'Sévérité',
+      'Priorité (déduite)',
+      'Famille de menace (déduite)',
+      'Confiance qualification',
       'Classification',
       'Utilisateur',
       'Poste',
@@ -51,6 +55,9 @@ export function incidentSheet(
         i.detectedAtRaw ?? '',
         ps.text(i.detectionName?.value) ?? '',
         i.severity.value,
+        a.threats.get(i.uid)?.priority ?? '',
+        familyName(a.threats.get(i.uid)?.primary),
+        a.threats.get(i.uid)?.confidence ?? '',
         i.classification?.value ?? '',
         ps.user(i.user?.value) ?? '',
         ps.host(i.endpoint?.value) ?? '',
@@ -62,6 +69,41 @@ export function incidentSheet(
         t.jiraRef,
         i.duplicateOf ?? '',
         i.incomplete.join(', ')
+      ];
+    })
+  };
+}
+
+const familyName = (id: FamilyId | null | undefined): string => (id ? familyById(id).label : 'Non classé');
+
+/** Feuille « Menaces » : qualification déduite et récapitulatif de chaque incident. */
+export function threatSheet(a: Analysis, ps: Pseudonymizer): Sheet {
+  return {
+    name: 'Menaces',
+    head: [
+      'Incident',
+      'Priorité',
+      'Famille',
+      'Familles secondaires',
+      'Confiance',
+      'Gravité estimée',
+      'Justification',
+      'Récapitulatif'
+    ],
+    rows: a.incidents.map((i) => {
+      const th = a.threats.get(i.uid);
+      let recap = th?.recap ?? '';
+      if (i.user?.value) recap = recap.split(i.user.value).join(ps.user(i.user.value) ?? '');
+      if (i.endpoint?.value) recap = recap.split(i.endpoint.value).join(ps.host(i.endpoint.value) ?? '');
+      return [
+        i.uid,
+        th?.priority ?? '',
+        familyName(th?.primary),
+        (th?.secondary ?? []).map((x) => familyById(x).label).join(', '),
+        th?.confidence ?? '',
+        th?.estimatedSeverity ?? '',
+        ps.text((th?.justification ?? []).join(' | ')) ?? '',
+        ps.text(recap) ?? ''
       ];
     })
   };
@@ -177,6 +219,7 @@ export function workbook(
   return [
     incidentSheet(a, triage, privacy, ps),
     iocSheet(a.iocs, privacy, ps),
+    threatSheet(a, ps),
     findingSheet(a, ps),
     correlationSheet(a, ps),
     mitreSheet(a),

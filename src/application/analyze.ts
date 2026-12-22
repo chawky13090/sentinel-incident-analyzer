@@ -1,3 +1,4 @@
+import { assess, type ThreatAssessment } from '../threats/classify';
 import { correlate, recurrences, type Recurrence } from '../correlation/engine';
 import { RULES } from '../detection-rules/rules';
 import { runRule } from '../detection-rules/rule';
@@ -28,6 +29,8 @@ export interface Analysis {
   readonly stats: DashboardStats;
   readonly warnings: readonly string[];
   readonly unattachedIndicators: readonly { fileId: string; count: number }[];
+  /** Qualification déduite de chaque incident (famille, priorité, récapitulatif), par uid. */
+  readonly threats: ReadonlyMap<string, ThreatAssessment>;
 }
 
 /** Pipeline complet, déterministe et sans effet de bord. */
@@ -43,6 +46,13 @@ export function analyze(
   const findings = incidents.flatMap((i) =>
     RULES.map((r) => runRule(r, i)).filter((f): f is RuleFinding => f !== null)
   );
+  const byInc = new Map<string, RuleFinding[]>();
+  for (const f of findings) {
+    const l = byInc.get(f.incidentUid);
+    if (l) l.push(f);
+    else byInc.set(f.incidentUid, [f]);
+  }
+  const threats = new Map(incidents.map((i) => [i.uid, assess(i, byInc.get(i.uid) ?? [])] as const));
   const recs = recurrences(incidents);
   const textIds = new Set(files.filter((f) => f.kind === 'text').map((f) => f.id));
   return {
@@ -59,6 +69,7 @@ export function analyze(
     timeline: buildTimeline(incidents, triage),
     stats: computeStats(incidents, triage, recs),
     warnings: built.warnings,
-    unattachedIndicators: built.unattachedIndicators
+    unattachedIndicators: built.unattachedIndicators,
+    threats
   };
 }

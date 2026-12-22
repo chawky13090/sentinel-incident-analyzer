@@ -28,6 +28,7 @@ import {
   toast
 } from '../components';
 import type { Ctx } from '../context';
+import { familyLabel, priorityBadge, threatPanel } from './threats';
 
 /** Texte indexé pour la recherche globale. */
 export function searchText(i: Incident, status: string, jira: string): string {
@@ -113,6 +114,12 @@ export function incidentsView(ctx: Ctx, query = ''): HTMLElement {
             value: (i) => String(SEVERITIES.indexOf(i.severity.value)),
             render: (i) => sevBadge(i.severity.value)
           },
+          {
+            label: 'Priorité',
+            value: (i) => a.threats.get(i.uid)?.priority ?? 'P4',
+            render: (i) => priorityBadge(a.threats.get(i.uid)?.priority ?? 'P4')
+          },
+          { label: 'Menace', value: (i) => familyLabel(a.threats.get(i.uid)) },
           { label: 'Poste', value: (i) => i.endpoint?.value ?? '—' },
           { label: 'Utilisateur', value: (i) => i.user?.value ?? '—' },
           { label: 'Statut', value: (i) => STATUS_LABELS[(s.triage.get(i.uid) ?? emptyTriage()).status] },
@@ -147,6 +154,7 @@ export function incidentsView(ctx: Ctx, query = ''): HTMLElement {
 
 const TABS: [string, string][] = [
   ['overview', 'Synthèse'],
+  ['threat', 'Menace'],
   ['processes', 'Processus & arbre'],
   ['timeline', 'Chronologie'],
   ['behavior', 'Comportements'],
@@ -183,6 +191,8 @@ export function incidentView(ctx: Ctx, uid: string, tab = 'overview'): HTMLEleme
     button('← Incidents', () => ctx.go({ name: 'incidents' }), 'btn btn-small'),
     el('h2', {}, `${inc.uid} — ${inc.detectionName?.value ?? 'Détection sans nom'}`),
     sevBadge(inc.severity.value),
+    priorityBadge(a.threats.get(uid)!.priority),
+    badge(familyLabel(a.threats.get(uid)), 'b-info'),
     badge(STATUS_LABELS[(s.triage.get(uid) ?? emptyTriage()).status], 'b-status'),
     button('Rapport…', () => ctx.go({ name: 'reports', uid }), 'btn btn-small')
   );
@@ -246,6 +256,8 @@ function renderTab(ctx: Ctx, inc: Incident, tab: string): HTMLElement {
   const a = s.analysis!;
   const tri = s.triage.get(inc.uid) ?? emptyTriage();
   switch (tab) {
+    case 'threat':
+      return threatPanel(a.threats.get(inc.uid)!, inc);
     case 'processes': {
       const forest = buildProcessForest(inc);
       const details = el(

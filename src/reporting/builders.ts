@@ -1,3 +1,5 @@
+import { familyDistribution } from '../threats/classify';
+import { familyById } from '../threats/taxonomy';
 import type { Analysis } from '../application/analyze';
 import type { Fact, Incident, SourceFile, Triage } from '../domain/types';
 import { APP_VERSION } from '../domain/version';
@@ -10,8 +12,11 @@ import type { Block, ReportDoc, ReportMeta } from './model';
 
 export type ReportKind = 'technical' | 'managerial' | 'recurrence' | 'periodic';
 
+const CONF_FR = { high: 'élevée', medium: 'moyenne', low: 'faible' } as const;
+
 export const SECTIONS = [
   'identification',
+  'threat',
   'context',
   'technical',
   'timeline',
@@ -30,6 +35,7 @@ export type Section = (typeof SECTIONS)[number];
 
 export const SECTION_LABELS: Readonly<Record<Section, string>> = {
   identification: 'Identification de l’incident',
+  threat: 'Qualification de la menace et récapitulatif',
   context: 'Contexte',
   technical: 'Informations techniques',
   timeline: 'Chronologie',
@@ -218,6 +224,41 @@ function technicalIncident(w: Writer, ctx: ReportContext, inc: Incident): void {
     ]);
     if (inc.duplicateOf) w.p(`Doublon potentiel de ${inc.duplicateOf} (non fusionné).`, 'warn');
     if (inc.incomplete.length) w.p(`Données incomplètes : ${inc.incomplete.join(', ')}.`, 'warn');
+  }
+  const th = ctx.analysis.threats.get(inc.uid);
+  if (has('threat') && th) {
+    const fam = th.primary ? familyById(th.primary) : null;
+    w.h(2, SECTION_LABELS.threat);
+    w.p(
+      'Qualification déduite (classification de la source et comportements relevés) : à confirmer par l’analyste.',
+      'muted'
+    );
+    w.kv([
+      ['Famille de menace', fam?.label ?? 'Non classé'],
+      ['Familles secondaires', th.secondary.map((x) => familyById(x).label).join(', ') || 'aucune'],
+      ['Confiance', CONF_FR[th.confidence]],
+      ['Gravité estimée', th.estimatedSeverity ? sevFr[th.estimatedSeverity] : 'non estimée'],
+      ['Priorité de traitement', `${th.priority} — ${th.priorityReason}`]
+    ]);
+    w.h(3, 'Justification');
+    w.list(th.justification.map((x) => w.txt(x) ?? ''));
+    w.h(3, 'Récapitulatif');
+    // Les valeurs personnelles du récapitulatif suivent les options de confidentialité du rapport.
+    let recap = th.recap;
+    if (inc.user?.value) recap = recap.split(inc.user.value).join(w.user(inc.user.value) ?? '');
+    if (inc.endpoint?.value) recap = recap.split(inc.endpoint.value).join(w.host(inc.endpoint.value) ?? '');
+    w.p(w.txt(recap) ?? '');
+    if (fam && o.detail !== 'summary') {
+      w.h(3, `Fiche : ${fam.label}`);
+      w.p(fam.definition);
+      w.p(`Fonctionnement : ${fam.howItWorks}`);
+      w.kv([
+        ['Impacts possibles', fam.impacts.join(' ; ')],
+        ['Éléments à vérifier', fam.toVerify.join(' ; ')],
+        ['Questions d’investigation', fam.questions.join(' ; ')],
+        ['Traitement', fam.handling]
+      ]);
+    }
   }
   if (has('context')) {
     w.h(2, SECTION_LABELS.context);
@@ -488,6 +529,24 @@ export function buildReport(ctx: ReportContext, o: ReportOptions): ReportDoc {
   } else if (o.kind === 'managerial') {
     w.h(1, 'Synthèse');
     overview(w, list);
+    w.h(2, 'Répartition par famille de menace (déduite)');
+    const dist = familyDistribution(list.map((i) => ctx.analysis.threats.get(i.uid)!).filter(Boolean));
+    if (o.includeCharts)
+      w.chart(
+        'Familles de menace',
+        dist.map((d) => [d.label, d.count])
+      );
+    w.table(
+      ['Famille', 'Incidents'],
+      dist.map((d) => [d.label, String(d.count)])
+    );
+    w.table(
+      ['Priorité', 'Incidents'],
+      (['P1', 'P2', 'P3', 'P4'] as const).map((p) => [
+        p,
+        String(list.filter((i) => ctx.analysis.threats.get(i.uid)?.priority === p).length)
+      ])
+    );
     w.h(2, 'Impact métier');
     const impacts = list
       .filter((i) => tri(i).businessImpact)

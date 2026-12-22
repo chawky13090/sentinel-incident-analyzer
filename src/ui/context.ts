@@ -5,6 +5,7 @@ export type Route =
   | { name: 'import' }
   | { name: 'incidents'; query?: string }
   | { name: 'incident'; uid: string; tab?: string }
+  | { name: 'threats' }
   | { name: 'timeline' }
   | { name: 'correlation' }
   | { name: 'iocs' }

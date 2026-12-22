@@ -1,3 +1,4 @@
+import { threatsView } from './views/threats';
 import { brandBlock } from './brand';
 import type { Store } from '../application/store';
 import { t } from '../i18n/fr';
@@ -16,6 +17,7 @@ const NAV: [Route['name'], string][] = [
   ['dashboard', t.nav.dashboard],
   ['import', t.nav.import],
   ['incidents', t.nav.incidents],
+  ['threats', t.nav.threats],
   ['timeline', t.nav.timeline],
   ['correlation', t.nav.correlation],
   ['iocs', t.nav.iocs],
@@ -143,6 +145,8 @@ export function mountApp(root: HTMLElement, store: Store): void {
         return wrap(t.nav.incidents, incidentsView(ctx, r.query));
       case 'incident':
         return incidentView(ctx, r.uid, r.tab);
+      case 'threats':
+        return wrap(t.nav.threats, threatsView(ctx));
       case 'timeline':
         return wrap(t.nav.timeline, timelineView(ctx));
       case 'correlation':
