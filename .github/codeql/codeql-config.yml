@@ -1,0 +1,7 @@
+# Le fichier HTML de dist/ est le bundle des sources déjà analysées dans src/ : l'exclure
+# évite les alertes en double. Les fixtures et exemples sont des données, pas du code.
+name: sentinel-codeql
+paths-ignore:
+  - dist
+  - docs/examples
+  - fixtures

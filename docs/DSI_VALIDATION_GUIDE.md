@@ -8,7 +8,7 @@ Ce guide permet à la DSI / RSSI de vérifier indépendamment l’outil avant to
 - [ ] Examiner `dist/sbom.json` (aucune dépendance d’exécution) et `docs/sbom-dev.json`.
 
 ## 2. Contrôle statique de l’artefact
-- [ ] `node scripts/verify-dist.mjs` : 22 contrôles (CSP, empreintes, absence de réseau, stockage, eval, ressources distantes).
+- [ ] `node scripts/verify-dist.mjs` : 24 contrôles (CSP, empreintes, absence de réseau, stockage, eval, ressources distantes).
 - [ ] Inspection manuelle : la balise `<meta http-equiv="Content-Security-Policy">` est la première du `<head>` ; `default-src 'none'`, `connect-src 'none'`, pas de `unsafe-*`.
 
 ## 3. Comportement dynamique (poste de test isolé)

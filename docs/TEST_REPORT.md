@@ -14,7 +14,7 @@ Artefact testé : `dist/Sentinel_Incident_Analyzer.html` — SHA-256 `8d1ed40180
 | Détection de secrets | `scripts/scan-secrets.mjs` | Aucun secret |
 | Tests unitaires / intégration / sécurité / performance | Vitest | **88 / 88 réussis** (8 fichiers, dont 16 tests par propriétés) |
 | Build | esbuild + `scripts/build.mjs` | OK |
-| Vérification de l’artefact | `scripts/verify-dist.mjs` | **22 / 22 contrôles** (dont Trusted Types) |
+| Vérification de l’artefact | `scripts/verify-dist.mjs` | **24 / 24 contrôles** (dont Trusted Types et balises script/style insensibles à la casse) |
 | Licences | `scripts/check-licenses.mjs` | 180 paquets, toutes autorisées |
 | SBOM | CycloneDX 1.5 | `dist/sbom.json`, `docs/sbom-dev.json` (175 composants dev) |
 | Vulnérabilités des dépendances | `npm audit --audit-level=high` | 0 vulnérabilité |

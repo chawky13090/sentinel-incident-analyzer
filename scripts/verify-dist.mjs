@@ -26,6 +26,15 @@ const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m
 const outside = html.replace(scripts[0] ?? '', '');
 const styles = [...outside.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
 check(scripts.length === 1 && styles.length === 1, 'Un seul script et une seule feuille de style inline');
+// Comptage insensible à la casse et aux attributs, hors contenu du script : aucun autre <script ...>/<style ...>.
+check(
+  (outside.match(/<script\b/gi) ?? []).length === 1,
+  'Aucune autre balise script (casse et attributs compris)'
+);
+check(
+  (outside.match(/<style\b/gi) ?? []).length === 1,
+  'Aucune autre balise style (casse et attributs compris)'
+);
 const b64 = (s) => createHash('sha256').update(s, 'utf8').digest('base64');
 check(csp.includes(`'sha256-${b64(scripts[0] ?? '')}'`), 'Empreinte CSP du script conforme');
 check(csp.includes(`'sha256-${b64(styles[0] ?? '')}'`), 'Empreinte CSP du style conforme');

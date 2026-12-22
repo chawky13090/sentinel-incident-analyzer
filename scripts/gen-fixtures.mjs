@@ -38,7 +38,7 @@ const xss = [
     constructor: { prototype: { polluted: true } }
   }
 ];
-writeFileSync(`${M}/xss_payloads.json`, JSON.stringify(xss).replace('"__proto__"', '"__proto__"'));
+writeFileSync(`${M}/xss_payloads.json`, JSON.stringify(xss));
 writeFileSync(
   `${M}/proto_pollution.json`,
   '{"__proto__":{"polluted":"yes"},"threatInfo":{"threatId":"P1","__proto__":{"isAdmin":true}}}'

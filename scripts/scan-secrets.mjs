@@ -28,11 +28,13 @@ function walk(d) {
     if (statSync(p).isDirectory()) walk(p);
     else if (
       /\.(ts|mjs|js|json|md|html|css|csv|txt|py|yml|yaml)$/.test(e) &&
-      statSync(p).size < 5_000_000 &&
       !e.startsWith('package-lock') &&
       !e.startsWith('sbom')
     ) {
-      const text = readFileSync(p, 'utf8');
+      // Lecture unique puis contrôle de taille sur le contenu lu (pas de course vérification/lecture).
+      const buf = readFileSync(p);
+      if (buf.length >= 5_000_000) continue;
+      const text = buf.toString('utf8');
       for (const [re, label] of PATTERNS) if (re.test(text)) hits.push(`${p} : ${label}`);
     }
   }

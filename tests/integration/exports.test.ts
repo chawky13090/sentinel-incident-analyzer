@@ -78,7 +78,8 @@ describe('exports documentaires', () => {
     const d = zipEntries(docx);
     expect(d.has('word/document.xml')).toBe(true);
     expect(d.get('word/document.xml')).toContain('Détection');
-    expect([...d.keys()].some((k) => /vbaProject|\.bin$/.test(k))).toBe(false);
+    // Aucune macro VBA ni partie binaire embarquée.
+    expect([...d.keys()].some((k) => k.includes('vbaProject') || k.endsWith('.bin'))).toBe(false);
     const x = zipEntries(xlsx);
     expect(x.get('xl/worksheets/sheet1.xml')).not.toContain('<f>');
     expect(x.get('xl/worksheets/sheet1.xml')).toContain('t="inlineStr"');
