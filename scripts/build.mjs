@@ -35,7 +35,9 @@ const csp = [
   "worker-src 'none'",
   "manifest-src 'none'",
   "base-uri 'none'",
-  "form-action 'none'"
+  "form-action 'none'",
+  "require-trusted-types-for 'script'",
+  "trusted-types 'none'"
 ].join('; ');
 const html = readFileSync('scripts/template.html', 'utf8')
   .replace('__CSP__', csp)

@@ -2,6 +2,11 @@
 
 Format inspiré de *Keep a Changelog* ; versionnage sémantique.
 
+## [Non publié]
+
+### Sécurité
+- Trusted Types imposés par la CSP (`require-trusted-types-for 'script'`, aucune politique autorisée) : les puits DOM dangereux sont refusés par le navigateur.
+
 ## [1.0.0] — 2026-12-22
 
 ### Ajouté

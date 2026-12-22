@@ -16,7 +16,9 @@ for (const d of [
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
-  "worker-src 'none'"
+  "worker-src 'none'",
+  "require-trusted-types-for 'script'",
+  "trusted-types 'none'"
 ])
   check(csp.includes(d), `CSP : ${d}`);
 check(!/unsafe-(inline|eval|hashes)/.test(csp), 'CSP : ni unsafe-inline, ni unsafe-eval');

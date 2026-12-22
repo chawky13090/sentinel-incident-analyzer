@@ -43,15 +43,32 @@ test('la CSP bloque effectivement les connexions et scripts injectés', async ({
       out.push('fetch-blocked');
     }
     const s = document.createElement('script');
-    s.textContent = 'window.__injected = 1';
+    try {
+      s.textContent = 'window.__injected = 1';
+      out.push('tt-allowed');
+    } catch {
+      out.push('tt-blocked');
+    }
     document.body.appendChild(s);
+    try {
+      document.body.insertAdjacentHTML('beforeend', '<img src=x onerror="window.__injected=2">');
+      out.push('html-sink-allowed');
+    } catch {
+      out.push('html-sink-blocked');
+    }
     await new Promise((r) => setTimeout(r, 100));
     return { out, injected: (window as unknown as { __injected?: number }).__injected };
   });
   expect(result.out).toContain('fetch-blocked');
   // eval : non testable via page.evaluate (le protocole DevTools contourne la CSP) ; l'absence de
   // 'unsafe-eval' est vérifiée sur la CSP et l'absence d'eval/Function dans le bundle par verify-dist.
-  expect(result.out).toContain('script-src-elem');
+  // Chromium applique Trusted Types (affectation refusée) ; Firefox applique la CSP script-src.
+  if (result.out.includes('tt-blocked')) {
+    expect(result.out).toContain('html-sink-blocked');
+    expect(result.out).toContain('require-trusted-types-for');
+  } else {
+    expect(result.out).toContain('script-src-elem');
+  }
   expect(result.out).toContain('connect-src');
   expect(result.out).not.toContain('fetch-ok');
   expect(result.injected).toBeUndefined();
