@@ -1,0 +1,64 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:501636f3-16bd-fa69-0f25-a702f480274a",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-22T00:00:00.000Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "scripts/sbom.mjs",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "sia",
+      "name": "Sentinel_Incident_Analyzer.html",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "501636f316bdfa690f25a702f480274af20837d869caf2a0ec517d4325cff370"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "data",
+      "bom-ref": "mitre-attack-subset",
+      "name": "MITRE ATT&CK Enterprise (sous-ensemble local, 39 techniques)",
+      "version": "v15",
+      "supplier": {
+        "name": "The MITRE Corporation"
+      },
+      "licenses": [
+        {
+          "license": {
+            "name": "MITRE ATT&CK Terms of Use",
+            "url": "https://attack.mitre.org/resources/legal-and-branding/terms-of-use/"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "sia",
+      "dependsOn": [
+        "mitre-attack-subset"
+      ]
+    }
+  ]
+}

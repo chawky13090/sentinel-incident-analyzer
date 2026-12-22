@@ -1,0 +1,45 @@
+// Détection simple de secrets dans le dépôt (clés, jetons, clés privées, mots de passe en dur).
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+const PATTERNS = [
+  [/-----BEGIN (RSA |EC |OPENSSH |)PRIVATE KEY-----/, 'clé privée'],
+  [/AKIA[0-9A-Z]{16}/, 'clé AWS'],
+  [/gh[pousr]_[A-Za-z0-9]{36,}/, 'jeton GitHub'],
+  [/xox[baprs]-[A-Za-z0-9-]{10,}/, 'jeton Slack'],
+  [/sk-[A-Za-z0-9_-]{32,}/, 'clé API'],
+  [/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/, 'JWT'],
+  [/(password|passwd|secret|api[_-]?key|token)\s*[:=]\s*["'][^"'\s]{8,}["']/i, 'secret en dur']
+];
+const SKIP = new Set([
+  'node_modules',
+  'dist',
+  '.git',
+  'coverage',
+  'test-results',
+  'playwright-report',
+  'examples'
+]);
+const hits = [];
+function walk(d) {
+  for (const e of readdirSync(d)) {
+    if (SKIP.has(e)) continue;
+    const p = join(d, e);
+    if (statSync(p).isDirectory()) walk(p);
+    else if (
+      /\.(ts|mjs|js|json|md|html|css|csv|txt|py|yml|yaml)$/.test(e) &&
+      statSync(p).size < 5_000_000 &&
+      !e.startsWith('package-lock') &&
+      !e.startsWith('sbom')
+    ) {
+      const text = readFileSync(p, 'utf8');
+      for (const [re, label] of PATTERNS) if (re.test(text)) hits.push(`${p} : ${label}`);
+    }
+  }
+}
+walk('.');
+if (hits.length) {
+  console.error(hits.join('\n'));
+  process.exit(1);
+}
+console.log('Aucun secret détecté.');

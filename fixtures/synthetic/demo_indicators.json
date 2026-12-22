@@ -1,0 +1,57 @@
+[
+  {
+    "threatId": "1900000000000000001",
+    "indicators": [
+      {
+        "category": "Exploitation",
+        "description": "Processus Office ayant engendré un interpréteur de commandes",
+        "tactics": [
+          {
+            "name": "Execution",
+            "techniques": [
+              {
+                "name": "T1059.001",
+                "link": "https://attack.mitre.org/techniques/T1059/001/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "category": "Evasion",
+        "description": "Commande PowerShell encodée",
+        "tactics": [
+          {
+            "name": "Defense Evasion",
+            "techniques": [
+              {
+                "name": "T1027",
+                "link": "https://attack.mitre.org/techniques/T1027/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "threatId": "1900000000000000006",
+    "indicators": [
+      {
+        "category": "Credential Access",
+        "description": "Accès à la mémoire du processus LSASS",
+        "tactics": [
+          {
+            "name": "Credential Access",
+            "techniques": [
+              {
+                "name": "T1003.001",
+                "link": ""
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

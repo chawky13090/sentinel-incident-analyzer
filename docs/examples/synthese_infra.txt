@@ -1,0 +1,5 @@
+[INC-00001] Document Office lançant PowerShell encodé sur LAB-WS-001
+Date (UTC) : 2026-11-03T08:14:00.000Z — Sévérité source : Élevée — Statut : Nouveau
+Mitigation SentinelOne : kill, quarantine.
+Impact : non qualifié.
+Suite : qualification en cours.

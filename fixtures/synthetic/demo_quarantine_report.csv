@@ -1,0 +1,18 @@
+Threat ID,Endpoint,File Path,SHA1,Action,Status,Time
+1900000000000000001,LAB-WS-001,C:\Users\demo.user01\AppData\Local\Temp\upd.exe,ce3532b7a61cb7a2c1f9c71e98cc3bbea39994d7,quarantine,success,2026-11-03T08:14:00.000Z
+1900000000000000004,LAB-WS-014,C:\Users\demo.user03\Downloads\toolbar_setup.exe,bee25d0105a9f43bbb1ee4b169bdfd1e49566ae5,quarantine,success,2026-11-06T09:30:00.000Z
+1900000000000000005,LAB-WS-021,C:\Users\demo.user04\Downloads\toolbar_setup.exe,bee25d0105a9f43bbb1ee4b169bdfd1e49566ae5,quarantine,success,2026-11-12T16:45:00.000Z
+1900000000000000100,LAB-WS-100,C:\Users\Public\tool_0.exe,77cf9a9f69bb6c94c4f90892041760fb93aa151e,quarantine,success,2026-11-01T07:00:00.000Z
+1900000000000000103,LAB-WS-103,C:\Windows\System32\mshta.exe,38aa503817763b4d0c239118b817c50cf94471bd,quarantine,success,2026-11-04T10:21:00.000Z
+1900000000000000106,LAB-WS-106,C:\Users\Public\tool_2.exe,bee25d0105a9f43bbb1ee4b169bdfd1e49566ae5,quarantine,success,2026-11-07T13:42:00.000Z
+1900000000000000109,LAB-WS-109,C:\Users\Public\tool_1.exe,d75472c0be56be61ff83f86d27ef01c50fea75a9,quarantine,success,2026-11-10T16:03:00.000Z
+1900000000000000112,LAB-WS-112,C:\Users\Public\tool_0.exe,77cf9a9f69bb6c94c4f90892041760fb93aa151e,quarantine,success,2026-11-13T08:24:00.000Z
+1900000000000000115,LAB-WS-115,C:\Windows\System32\mshta.exe,38aa503817763b4d0c239118b817c50cf94471bd,quarantine,success,2026-11-16T11:45:00.000Z
+1900000000000000118,LAB-WS-101,C:\Users\Public\tool_2.exe,bee25d0105a9f43bbb1ee4b169bdfd1e49566ae5,quarantine,success,2026-11-19T14:06:00.000Z
+1900000000000000121,LAB-WS-104,C:\Users\Public\tool_1.exe,d75472c0be56be61ff83f86d27ef01c50fea75a9,quarantine,success,2026-11-22T17:27:00.000Z
+1900000000000000124,LAB-WS-107,C:\Users\Public\tool_0.exe,77cf9a9f69bb6c94c4f90892041760fb93aa151e,quarantine,success,2026-11-25T09:48:00.000Z
+1900000000000000127,LAB-WS-110,C:\Windows\System32\mshta.exe,38aa503817763b4d0c239118b817c50cf94471bd,quarantine,success,2026-11-28T12:09:00.000Z
+1900000000000000130,LAB-WS-113,C:\Users\Public\tool_2.exe,bee25d0105a9f43bbb1ee4b169bdfd1e49566ae5,quarantine,success,2026-11-03T15:30:00.000Z
+1900000000000000133,LAB-WS-116,C:\Users\Public\tool_1.exe,d75472c0be56be61ff83f86d27ef01c50fea75a9,quarantine,success,2026-11-06T07:51:00.000Z
+1900000000000000136,LAB-WS-102,C:\Users\Public\tool_0.exe,77cf9a9f69bb6c94c4f90892041760fb93aa151e,quarantine,success,2026-11-09T10:12:00.000Z
+1900000000000000139,LAB-WS-105,C:\Windows\System32\mshta.exe,38aa503817763b4d0c239118b817c50cf94471bd,quarantine,success,2026-11-12T13:33:00.000Z

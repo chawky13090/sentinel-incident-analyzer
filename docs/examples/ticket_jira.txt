@@ -1,0 +1,33 @@
+h2. [SOC] Document Office lançant PowerShell encodé — LAB-WS-001
+
+h3. Contexte
+* Incident interne : INC-00001
+* Threat ID : 1900000000000000001
+* Horodatage (UTC) : 2026-11-03T08:14:00.000Z
+* Utilisateur : LAB\demo.user01
+* Poste : LAB-WS-001
+* Sévérité (source) : Élevée
+
+h3. Description
+Détection « Document Office lançant PowerShell encodé » remontée par SentinelOne, classification « Malware ».
+
+h3. Éléments techniques
+* Processus : powershell.exe
+* Empreinte : ce3532b7a61cb7a2c1f9c71e98cc3bbea39994d742d3b8e628cd178fe328fec6
+* Constat local (déduit) SIA-R001 : Exécution PowerShell observée
+* Constat local (déduit) SIA-R002 : Arguments encodés ou obfusqués
+* Constat local (déduit) SIA-R004 : Exécution depuis un répertoire temporaire ou de téléchargement
+* Constat local (déduit) SIA-R006 : Application bureautique lançant un interpréteur
+* Constat local (déduit) SIA-R008 : Téléchargement ou communication réseau en ligne de commande
+
+h3. Impact
+Non qualifié à ce stade.
+
+h3. Actions entreprises
+* SentinelOne : kill (success)
+* SentinelOne : quarantine (success)
+* SentinelOne : kill (success)
+* SentinelOne : quarantine (success)
+
+h3. Prochaines étapes
+* Qualification de l’incident en cours.

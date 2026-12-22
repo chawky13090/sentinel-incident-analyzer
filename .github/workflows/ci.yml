@@ -1,0 +1,31 @@
+# Pipeline de validation DevSecOps (non publié : à activer uniquement sur décision de l'équipe).
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --legacy-peer-deps
+      - run: npx playwright install --with-deps chromium firefox
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run secrets
+      - run: npm test
+      - run: npm run build
+      - run: npm run verify:dist
+      - run: npm run licenses
+      - run: npm run sbom
+      - run: npm run audit:deps
+      - run: npx playwright test --project=firefox
+      - run: sudo apt-get install -y libreoffice-writer libreoffice-calc poppler-utils python3-docx python3-openpyxl && python3 -I scripts/validate-exports.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-incident-analyzer
+          path: dist/

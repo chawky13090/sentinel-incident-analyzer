@@ -1,0 +1,5 @@
+Threat ID,Endpoint,Process Name,PID,Action,Status,Time
+1900000000000000001,LAB-WS-001,powershell.exe,5236,kill,success,2026-11-03 08:14:00
+1900000000000000002,LAB-DEV-007,powershell.exe,7344,kill,success,2026-11-05 14:02:00
+1900000000000000006,LAB-SRV-002,rundll32.exe,9012,kill,success,2026-11-09 02:11:00
+1900000000000000009,LAB-SRV-002,vssadmin.exe,9120,kill,success,2026-11-09 02:19:00

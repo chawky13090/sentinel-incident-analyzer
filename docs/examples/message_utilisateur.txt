@@ -1,0 +1,15 @@
+Objet : Demande d’information — alerte de sécurité sur votre poste
+
+Bonjour,
+
+Notre solution de sécurité a signalé une activité sur le poste LAB-WS-001 le 2026-11-03 à 08:14 (UTC), impliquant l’application ou le processus « powershell.exe ».
+
+Afin de compléter notre analyse, pourriez-vous nous indiquer :
+1. Si vous utilisiez cette application à ce moment-là et dans quel but ;
+2. Si vous avez récemment installé un logiciel, une extension ou ouvert une pièce jointe inhabituelle ;
+3. Si vous avez constaté un comportement anormal de votre poste.
+
+Il s’agit d’une vérification de routine : aucune action de votre part n’est nécessaire sur le poste. Merci de ne pas tenter de réinstaller ou de restaurer un élément bloqué par la solution de sécurité sans l’accord de l’équipe.
+
+Cordialement,
+Équipe SOC

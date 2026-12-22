@@ -1,0 +1,13 @@
+dist
+node_modules
+coverage
+playwright-report
+test-results
+package-lock.json
+*.md
+fixtures
+docs/examples
+docs/sbom-dev.json
+docs/perf-results.md
+.github
+scripts/template.html
