@@ -12,6 +12,11 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique.
 - Audit d’accessibilité axe-core (WCAG 2.2 AA) des 12 vues, thèmes clair et sombre, Chrome et Firefox ; corrections des noms accessibles, du contraste et du défilement clavier.
 - Seuils de couverture bloquants dans la CI.
 
+### Chaîne d’approvisionnement
+- CI durcie : actions épinglées par SHA, permissions minimales par job, identifiants non persistés, délai maximal, contrôle du build reproductible.
+- Attestation de provenance SLSA (Sigstore) et analyse CodeQL `security-extended` (actives si le dépôt est public ou avec l’offre GitHub adéquate).
+- Dependabot (npm et actions GitHub), sans fusion automatique.
+
 ### Corrigé
 - Suppression des marques bidirectionnelles implicites U+061C, U+200E, U+200F (liste « Trojan Source ») dans les noms de fichiers affichés, détectée par fuzzing.
 

@@ -1,31 +1,83 @@
-# Pipeline de validation DevSecOps (non publié : à activer uniquement sur décision de l'équipe).
+# Pipeline de validation DevSecOps.
+# Actions épinglées par SHA de commit (immuable) ; version lisible en commentaire.
+# Mises à jour proposées par Dependabot (.github/dependabot.yml).
 name: ci
-on: [push, pull_request]
-permissions:
-  contents: read
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
+          cache: npm
       - run: npm ci --legacy-peer-deps
-      - run: npx playwright install --with-deps chromium firefox
+      - run: npx playwright install --with-deps firefox
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
       - run: npm run secrets
       - run: npm run test:coverage
       - run: npm run build
+      - name: Build reproductible (second build, empreinte identique)
+        run: |
+          first=$(sha256sum dist/Sentinel_Incident_Analyzer.html | cut -c1-64)
+          npm run build
+          second=$(sha256sum dist/Sentinel_Incident_Analyzer.html | cut -c1-64)
+          test "$first" = "$second"
       - run: npm run verify:dist
       - run: npm run licenses
       - run: npm run sbom
       - run: npm run audit:deps
       - run: npx playwright test
-      - run: sudo apt-get install -y libreoffice-writer libreoffice-calc poppler-utils python3-docx python3-openpyxl && python3 -I scripts/validate-exports.py
-      - uses: actions/upload-artifact@v4
+      - name: Validation des exports par outils tiers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-writer libreoffice-calc poppler-utils python3-docx python3-openpyxl
+          python3 scripts/validate-exports.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sentinel-incident-analyzer
           path: dist/
+          if-no-files-found: error
+
+  provenance:
+    # Attestation de provenance SLSA (Sigstore) de l'artefact HTML et de la SBOM.
+    # Disponible pour les dépôts publics (ou privés avec GitHub Enterprise Cloud) : sauté sinon.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --legacy-peer-deps --ignore-scripts
+      - run: npm run build && npm run verify:dist && npm run sbom
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/Sentinel_Incident_Analyzer.html
+            dist/sbom.json
