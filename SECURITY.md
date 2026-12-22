@@ -2,7 +2,7 @@
 
 ## Signalement
 
-Signaler toute vulnérabilité à l’équipe responsable de l’outil, par le canal interne prévu par la DSI (ne pas ouvrir de ticket public). Joindre : version (`v` dans l’en-tête), navigateur, fichier de reproduction **synthétique** (jamais de données réelles).
+Signaler toute vulnérabilité **en privé** via l’onglet *Security → Report a vulnerability* du dépôt GitHub (signalement privé activé), ou par le canal interne prévu par la DSI. Ne pas ouvrir de ticket public. Joindre : version (`v` dans l’en-tête), navigateur, fichier de reproduction **synthétique** (jamais de données réelles).
 
 ## Contrôles en place
 
@@ -23,6 +23,7 @@ Signaler toute vulnérabilité à l’équipe responsable de l’outil, par le c
 | Confidentialité | Mémoire uniquement ; aucun Storage/IndexedDB/cookie/Service Worker ; pseudonymisation des exports ; noms de fichiers neutres | `application/store.ts`, `security/privacy.ts` | `verify-dist`, tests confidentialité |
 | Chiffrement des dossiers | PBKDF2-HMAC-SHA-256 600 000 itérations, sel 128 bits, AES-256-GCM, IV 96 bits aléatoire ; refus si Web Crypto absent ; bornes sur les paramètres lus | `security/crypto.ts` | `tests/security`, E2E dossier chiffré |
 | Intégrité | SHA-256 des fichiers sources, des dossiers exportés (fichier `.sha256`) et de l’artefact (`SHA256SUMS.txt`) | `infrastructure/sha256.ts` | tests import |
+| Chaîne CI | Actions épinglées par SHA, permissions minimales, CodeQL `security-extended` (0 alerte ouverte), détection et blocage des secrets à l’envoi (GitHub), Dependabot, attestation de provenance SLSA, branche `main` protégée contre la réécriture et la suppression | `.github/` | runs CI |
 | Chaîne d’approvisionnement | Zéro dépendance runtime ; versions exactes ; lockfile ; `npm audit` ; licences ; SBOM CycloneDX ; détection de secrets | `scripts/` | `npm run ci` |
 
 ## Limites de la CSP en balise `<meta>`

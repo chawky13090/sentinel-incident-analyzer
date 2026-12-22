@@ -28,6 +28,12 @@ PowerShell :
 ```
 Linux/macOS : `sha256sum Sentinel_Incident_Analyzer.html` — comparer à la ligne correspondante de `SHA256SUMS.txt` obtenu par un canal de confiance.
 
+Provenance SLSA (artefact produit par la CI GitHub) : chaque build de `main` est attesté (Sigstore, format SLSA provenance v1) pour le fichier HTML et la SBOM. Vérification :
+```bash
+gh attestation verify Sentinel_Incident_Analyzer.html -R chawky13090/sentinel-incident-analyzer
+```
+(GitHub CLI ≥ 2.49 ; à défaut : `gh api repos/chawky13090/sentinel-incident-analyzer/attestations/sha256:<empreinte>`). L’attestation prouve que le fichier a été produit par le workflow `ci.yml` de ce dépôt à partir d’un commit donné ; elle ne remplace pas la revue du code. Le build étant reproductible, l’empreinte attestée est identique à celle d’un build local.
+
 Vérification approfondie (DSI) : `node scripts/verify-dist.mjs` contrôle la CSP, les empreintes des scripts/styles inline, l’absence d’API réseau, de stockage, d’`eval` et de ressources distantes.
 
 ## Mise à jour
