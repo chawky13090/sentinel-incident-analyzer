@@ -15,6 +15,12 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: fast-check
         update-types: [version-update:semver-major]
+      # Les types Node doivent correspondre au runtime ciblé (Node.js 20).
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+      # Changement majeur du compilateur : migration à planifier et tester séparément.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
       outillage:
         patterns: ['*']
