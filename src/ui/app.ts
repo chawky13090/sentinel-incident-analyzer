@@ -1,3 +1,4 @@
+import { brandBlock } from './brand';
 import type { Store } from '../application/store';
 import { t } from '../i18n/fr';
 import { APP_VERSION } from '../domain/version';
@@ -44,8 +45,10 @@ export function mountApp(root: HTMLElement, store: Store): void {
   const themeBtn = button(
     'Thème',
     () => {
-      const cur = document.documentElement.dataset['theme'] === 'dark' ? 'light' : 'dark';
-      store.updateSettings({ theme: cur });
+      // Cycle cyber → sombre → clair → cyber.
+      const now = document.documentElement.dataset['theme'];
+      const next = now === 'cyber' ? 'dark' : now === 'dark' ? 'light' : 'cyber';
+      store.updateSettings({ theme: next });
     },
     'btn btn-icon',
     { 'aria-label': t.theme, title: t.theme }
@@ -54,13 +57,7 @@ export function mountApp(root: HTMLElement, store: Store): void {
     'header',
     { class: 'topbar' },
     el('a', { href: '#main', class: 'skip' }, 'Aller au contenu'),
-    el(
-      'div',
-      { class: 'brand' },
-      el('span', { class: 'logo', 'aria-hidden': 'true' }, '◆'),
-      el('span', {}, t.app),
-      el('small', {}, ` v${APP_VERSION}`)
-    ),
+    brandBlock(t.app, APP_VERSION),
     search,
     themeBtn
   );
@@ -80,6 +77,10 @@ export function mountApp(root: HTMLElement, store: Store): void {
 
   function applyTheme(): void {
     const pref = store.get().settings.theme;
+    if (pref === 'cyber') {
+      document.documentElement.dataset['theme'] = 'cyber';
+      return;
+    }
     const dark =
       pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.dataset['theme'] = dark ? 'dark' : 'light';

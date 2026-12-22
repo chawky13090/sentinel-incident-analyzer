@@ -18,11 +18,12 @@ const VIEWS = [
   'Paramètres'
 ];
 
-for (const theme of ['clair', 'sombre']) {
+const CLICKS: Record<string, number> = { cyber: 0, sombre: 1, clair: 2 };
+for (const theme of ['cyber', 'sombre', 'clair']) {
   test(`accessibilité WCAG 2.2 AA — toutes les vues, thème ${theme}`, async ({ page }) => {
     await page.goto(URL);
     await page.getByRole('button', { name: 'Mode démonstration' }).click();
-    if (theme === 'sombre') await page.getByRole('button', { name: 'Thème' }).click();
+    for (let i = 0; i < CLICKS[theme]!; i++) await page.getByRole('button', { name: /thème/i }).click();
     const report: string[] = [];
     for (const v of VIEWS) {
       await page.getByRole('navigation').getByRole('button', { name: v, exact: false }).first().click();

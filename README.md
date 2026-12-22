@@ -70,3 +70,16 @@ Exemples de rapports générés à partir des données synthétiques : `docs/exa
 ## Licence
 
 MIT — voir [LICENSE](LICENSE). Les données MITRE ATT&CK® sont © The MITRE Corporation (voir THIRD_PARTY_NOTICES.md). SentinelOne est une marque de son propriétaire ; ce projet n’est ni affilié ni approuvé par SentinelOne.
+
+## Thèmes et marque d’entreprise
+
+Trois thèmes : **Cyber** (par défaut), **Sombre**, **Clair** (bouton « Thème » ou Paramètres). Le décor cyber est entièrement en CSS : aucune image, police ni ressource externe, CSP inchangée ; animations désactivées si le système demande la réduction des mouvements ; contrastes contrôlés par axe-core (WCAG 2.2 AA).
+
+Une marque d’entreprise (nom et logo) peut être intégrée **dans un build local**, sans jamais être versionnée :
+
+```bash
+BRAND_NAME="Mon entreprise" BRAND_LOGO=chemin/logo.png npm run build
+# → dist-local/Sentinel_Incident_Analyzer.html (+ SHA256SUMS.txt), dossier ignoré par git
+```
+
+Formats PNG, WebP ou SVG (≤ 256 Kio) ; le contenu doit correspondre à l’extension ; un SVG contenant script, gestionnaire d’événement, `foreignObject` ou référence externe est refusé. Le logo est affiché dans une balise `<img>` (contexte inerte). Utiliser uniquement un logo officiel fourni par l’entreprise et dont l’usage interne est autorisé. Le build de marque n’est pas l’artefact attesté par la CI : son empreinte diffère et doit être consignée séparément.

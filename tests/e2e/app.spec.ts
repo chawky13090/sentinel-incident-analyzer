@@ -213,8 +213,13 @@ test('données hostiles affichées comme texte inerte', async ({ page }) => {
 
 test('navigation clavier et thème sombre', async ({ page }) => {
   await open(page);
-  await page.getByRole('button', { name: 'Thème' }).click();
-  expect(await page.evaluate(() => document.documentElement.dataset['theme'])).toBe('dark');
+  const theme = (): Promise<string | undefined> =>
+    page.evaluate(() => document.documentElement.dataset['theme']);
+  expect(await theme()).toBe('cyber');
+  for (const next of ['dark', 'light', 'cyber']) {
+    await page.getByRole('button', { name: /thème/i }).click();
+    expect(await theme()).toBe(next);
+  }
   await page.keyboard.press('Tab');
   await expect(page.locator(':focus')).toBeVisible();
 });

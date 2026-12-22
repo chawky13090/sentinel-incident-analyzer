@@ -127,10 +127,6 @@ h4 {
   color: var(--muted);
   font-weight: 400;
 }
-.logo {
-  color: var(--accent);
-  font-size: 18px;
-}
 .search {
   flex: 1;
   min-width: 0;
@@ -753,5 +749,321 @@ svg.chart {
   body {
     background: #fff;
     color: #000;
+  }
+}
+
+/* ===================== Identité et thème « cyber » ===================== */
+.brand-mark,
+.brand-logo {
+  flex: none;
+  display: block;
+}
+.brand-logo {
+  object-fit: contain;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brand-org {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.brand-app {
+  font-weight: 700;
+}
+.brand-ver {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 11px;
+}
+.mk-ring,
+.mk-shield {
+  stroke: var(--accent);
+}
+.mk-ring2,
+.mk-trace {
+  stroke: var(--muted);
+}
+.mk-node {
+  fill: var(--accent);
+}
+.mk-check {
+  stroke: var(--ok);
+}
+
+:root[data-theme='cyber'] {
+  --bg: #05080f;
+  --panel: rgba(10, 18, 32, 0.92);
+  --panel2: #0e1a2c;
+  --fg: #d8f6ff;
+  --muted: #8fb3c7;
+  --line: #17405a;
+  --accent: #00e5ff;
+  --accent-fg: #021016;
+  --accent2: #ff2bd6;
+  --danger: #ff4d6d;
+  --on-danger: #1a0309;
+  --warn-bg: #2b1d05;
+  --warn-fg: #ffd27a;
+  --ok: #39ff9c;
+  --focus: #ffe600;
+  --crit: #ff5c7a;
+  --high: #ff9b4a;
+  --med: #ffd84a;
+  --low: #59b8ff;
+  --info: #a7c4d4;
+  --bar: #00c8e0;
+  --glow: 0 0 0 1px rgba(0, 229, 255, 0.18), 0 0 18px rgba(0, 229, 255, 0.08);
+  color-scheme: dark;
+}
+@media screen {
+  :root[data-theme='cyber'] body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgba(255, 43, 214, 0.1), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(0, 229, 255, 0.09), transparent 60%),
+      linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
+    background-size:
+      auto,
+      auto,
+      32px 32px,
+      32px 32px;
+    background-attachment: fixed;
+  }
+  /* Balayage d'écran discret (décoratif, ne capte aucun événement). */
+  :root[data-theme='cyber'] body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+  :root[data-theme='cyber'] .topbar {
+    background: linear-gradient(180deg, rgba(5, 12, 24, 0.96), rgba(5, 12, 24, 0.88));
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent2) 80%, transparent) 1;
+    backdrop-filter: blur(6px);
+  }
+  :root[data-theme='cyber'] .brand-mark {
+    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.55));
+  }
+  :root[data-theme='cyber'] .mk-check {
+    filter: drop-shadow(0 0 4px rgba(57, 255, 156, 0.7));
+  }
+  :root[data-theme='cyber'] .brand-app {
+    font-family: var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--accent), #9ef4ff 55%, var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  :root[data-theme='cyber'] .sidebar {
+    background: rgba(4, 10, 20, 0.85);
+    border-right: 1px solid var(--line);
+  }
+  :root[data-theme='cyber'] .nav-item {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    border-left: 2px solid transparent;
+  }
+  :root[data-theme='cyber'] .nav-item:hover {
+    background: rgba(0, 229, 255, 0.07);
+    border-left-color: rgba(0, 229, 255, 0.5);
+  }
+  :root[data-theme='cyber'] .nav-item.active {
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.22), rgba(0, 229, 255, 0.02));
+    color: var(--fg);
+    border-left-color: var(--accent);
+    box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.12);
+  }
+  :root[data-theme='cyber'] .page-title,
+  :root[data-theme='cyber'] .card h3 {
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  :root[data-theme='cyber'] .page-title::before {
+    content: '> ';
+    color: var(--accent);
+  }
+  :root[data-theme='cyber'] .card h3::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    vertical-align: 1px;
+  }
+  /* Coins biseautés « HUD ». */
+  :root[data-theme='cyber'] .card,
+  :root[data-theme='cyber'] .stat {
+    border-radius: 0;
+    border-color: var(--line);
+    box-shadow: var(--glow);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+  :root[data-theme='cyber'] .stat {
+    position: relative;
+    background: linear-gradient(160deg, rgba(0, 229, 255, 0.08), rgba(10, 18, 32, 0.92) 45%);
+  }
+  :root[data-theme='cyber'] .stat-value {
+    font-family: var(--mono);
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+  }
+  :root[data-theme='cyber'] .stat-label {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 11px;
+  }
+  :root[data-theme='cyber'] .btn {
+    border-radius: 2px;
+    border-color: rgba(0, 229, 255, 0.35);
+    background: rgba(0, 229, 255, 0.06);
+  }
+  :root[data-theme='cyber'] .btn:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+  }
+  :root[data-theme='cyber'] .btn-primary {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+  }
+  :root[data-theme='cyber'] .btn-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    box-shadow: 0 0 12px rgba(255, 77, 109, 0.3);
+  }
+  :root[data-theme='cyber'] .input {
+    border-radius: 2px;
+    background: rgba(2, 8, 16, 0.85);
+    border-color: var(--line);
+  }
+  :root[data-theme='cyber'] .input:focus {
+    border-color: var(--accent);
+    box-shadow:
+      0 0 0 1px var(--accent),
+      0 0 12px rgba(0, 229, 255, 0.25);
+  }
+  :root[data-theme='cyber'] th {
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 11.5px;
+    color: var(--accent);
+  }
+  :root[data-theme='cyber'] tbody tr:hover td {
+    background: rgba(0, 229, 255, 0.05);
+  }
+  :root[data-theme='cyber'] .tab.active {
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+  }
+  :root[data-theme='cyber'] .dropzone {
+    border-radius: 0;
+    border-color: rgba(0, 229, 255, 0.5);
+    background:
+      repeating-linear-gradient(135deg, rgba(0, 229, 255, 0.04) 0 10px, transparent 10px 20px),
+      rgba(2, 8, 16, 0.7);
+  }
+  :root[data-theme='cyber'] .banner.demo {
+    background: linear-gradient(90deg, #7a1fd1, var(--accent2));
+  }
+  :root[data-theme='cyber'] .chart-bar {
+    filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.45));
+  }
+  :root[data-theme='cyber'] ::selection {
+    background: rgba(255, 43, 214, 0.45);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root[data-theme='cyber'] .brand-mark .mk-node {
+    animation: sia-pulse 2.8s ease-in-out infinite;
+  }
+  :root[data-theme='cyber'] .btn,
+  :root[data-theme='cyber'] .nav-item {
+    transition:
+      box-shadow 0.15s,
+      border-color 0.15s,
+      background 0.15s;
+  }
+}
+@keyframes sia-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+/* Barres de sévérité : couleur propre à chaque niveau (tous thèmes). */
+.chart-bar.bar-critical {
+  fill: var(--crit);
+}
+.chart-bar.bar-high {
+  fill: var(--high);
+}
+.chart-bar.bar-medium {
+  fill: var(--med);
+}
+.chart-bar.bar-low {
+  fill: var(--low);
+}
+.chart-bar.bar-info {
+  fill: var(--info);
+}
+@media screen {
+  :root[data-theme='cyber'] .tree-host {
+    background:
+      linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px), #030810;
+    background-size:
+      24px 24px,
+      24px 24px,
+      auto;
+  }
+  :root[data-theme='cyber'] .tree-node rect {
+    fill: rgba(6, 16, 30, 0.95);
+    stroke: rgba(0, 229, 255, 0.45);
+  }
+  :root[data-theme='cyber'] .tree-node.killed rect {
+    stroke: var(--danger);
+    filter: drop-shadow(0 0 5px rgba(255, 77, 109, 0.6));
+  }
+  :root[data-theme='cyber'] .tree-node.selected rect {
+    stroke: var(--accent);
+    filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.7));
+  }
+  :root[data-theme='cyber'] .tree-link,
+  :root[data-theme='cyber'] .tree-link-pid {
+    stroke: rgba(0, 229, 255, 0.55);
+  }
+  :root[data-theme='cyber'] .chart-bar.bar-critical {
+    filter: drop-shadow(0 0 5px rgba(255, 92, 122, 0.6));
+  }
+}
+/* Menu latéral toujours visible au défilement (écrans larges uniquement). */
+@media screen and (min-width: 901px) {
+  .sidebar {
+    position: sticky;
+    top: 53px;
+    align-self: flex-start;
+    height: calc(100vh - 53px);
+    overflow-y: auto;
   }
 }

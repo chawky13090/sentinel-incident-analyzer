@@ -11,3 +11,4 @@ docs/sbom-dev.json
 docs/perf-results.md
 .github
 scripts/template.html
+dist-local

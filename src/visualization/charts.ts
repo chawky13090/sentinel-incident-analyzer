@@ -3,7 +3,7 @@ import { svg } from '../ui/dom';
 /** Barres horizontales SVG (couleurs via classes CSS, compatibles thème clair/sombre). */
 export function barChart(
   data: readonly (readonly [string, number])[],
-  opts: { label: string; max?: number } = { label: '' }
+  opts: { label: string; max?: number; barClass?: (i: number) => string } = { label: '' }
 ): SVGSVGElement {
   const rowH = 22;
   const labelW = 190;
@@ -30,7 +30,7 @@ export function barChart(
         width: Math.max(v ? 2 : 0, w),
         height: 14,
         rx: 2,
-        class: 'chart-bar'
+        class: opts.barClass ? `chart-bar ${opts.barClass(i)}` : 'chart-bar'
       }),
       svg('text', { x: labelW + w + 6, y: y + 15, class: 'chart-value' }, String(v))
     );

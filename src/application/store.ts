@@ -8,12 +8,15 @@ import { addComment, applyTriage, emptyTriage, type TriagePatch } from '../sessi
 import { analyze, type Analysis } from './analyze';
 import { demoFiles } from './demo-data';
 
+/** Thème d'affichage : « cyber » (par défaut), clair, sombre ou selon le système. */
+export type Theme = 'cyber' | 'auto' | 'light' | 'dark';
+
 export interface Settings {
   readonly analyst: string;
   readonly assumedOffsetMinutes: number;
   readonly dayFirst: boolean;
   readonly limits: Limits;
-  readonly theme: 'auto' | 'light' | 'dark';
+  readonly theme: Theme;
 }
 
 export interface State {
@@ -51,7 +54,7 @@ const initial = (settings?: Settings): State => ({
     assumedOffsetMinutes: 0,
     dayFirst: true,
     limits: DEFAULT_LIMITS,
-    theme: 'auto'
+    theme: 'cyber'
   },
   analysis: null,
   busy: null

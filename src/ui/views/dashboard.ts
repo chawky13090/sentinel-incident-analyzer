@@ -31,9 +31,8 @@ export function dashboardView(ctx: Ctx): HTMLElement {
     stat('Incidents récurrents', st.recurring, 'Même détection ou même hash sur ≥ 2 jours'),
     stat('En attente de qualification', st.pending)
   );
-  const sev = SEVERITIES.map((k) => [t.severity[k], st.bySeverity[k]] as [string, number]).filter(
-    (d) => d[1] > 0
-  );
+  const sevKeys = SEVERITIES.filter((k) => st.bySeverity[k] > 0);
+  const sev = sevKeys.map((k) => [t.severity[k], st.bySeverity[k]] as [string, number]);
   const status = Object.entries(STATUS_LABELS).map(
     ([k, l]) => [l, st.byStatus[k as keyof typeof st.byStatus]] as [string, number]
   );
@@ -46,7 +45,7 @@ export function dashboardView(ctx: Ctx): HTMLElement {
       { class: 'grid2' },
       card(
         'Répartition par sévérité',
-        barChart(sev, { label: 'Répartition par sévérité' }),
+        barChart(sev, { label: 'Répartition par sévérité', barClass: (i) => `bar-${sevKeys[i] ?? 'info'}` }),
         st.bySeverity.unknown
           ? el(
               'p',

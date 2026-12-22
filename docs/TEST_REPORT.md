@@ -2,7 +2,7 @@
 
 Exécution : 2026-12-22, poste de développement Linux (Parrot 7), Node.js 20.19.2, Chrome (système), Firefox (Playwright), LibreOffice, poppler-utils, python3-docx, python3-openpyxl. Commande : `npm run ci` — **code de sortie 0**.
 
-Artefact testé : `dist/Sentinel_Incident_Analyzer.html` — SHA-256 `39c1f5a89dd1f6a9e5ea6e85bb787be553498172051ab33f56da56a7fe9d9383` (≈ 188 Kio). Build reproductible vérifié (deux builds → empreinte identique).
+Artefact testé : `dist/Sentinel_Incident_Analyzer.html` — SHA-256 `3146b6a6f8a8f0d16c7cef7d2d954929958e1a38b5bd731604f505f653ecc11c` (≈ 188 Kio). Build reproductible vérifié (deux builds → empreinte identique).
 
 ## Synthèse
 
@@ -18,7 +18,7 @@ Artefact testé : `dist/Sentinel_Incident_Analyzer.html` — SHA-256 `39c1f5a89d
 | Licences | `scripts/check-licenses.mjs` | 180 paquets, toutes autorisées |
 | SBOM | CycloneDX 1.5 | `dist/sbom.json`, `docs/sbom-dev.json` (175 composants dev) |
 | Vulnérabilités des dépendances | `npm audit --audit-level=high` | 0 vulnérabilité |
-| E2E | Playwright — Chrome + Firefox, ouverture `file://` | **16 / 16 réussis** (8 scénarios × 2 navigateurs, dont l’audit axe-core) |
+| E2E | Playwright — Chrome + Firefox, ouverture `file://` | **18 / 18 réussis** (9 scénarios × 2 navigateurs, dont l’audit axe-core des thèmes cyber, sombre et clair) |
 | Validation des exports | `scripts/validate-exports.py` | **45 / 45 contrôles** |
 
 Couverture (hors `ui/` et `main.ts`, couverts par l’E2E) : instructions 86,4 %, branches 75,8 %, fonctions 88,7 %, lignes 88,0 % (seuils bloquants : 85 / 74 / 87 / 86). Composants critiques : parseurs 96 %, formats d’export 97 %, corrélation 99 %, sécurité 92 %.

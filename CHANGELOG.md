@@ -17,6 +17,11 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique.
 - Attestation de provenance SLSA (Sigstore) et analyse CodeQL `security-extended` (actives si le dépôt est public ou avec l’offre GitHub adéquate).
 - Dependabot (npm et actions GitHub), sans fusion automatique.
 
+### Interface
+- Thème **Cyber** par défaut (grille, néons, coins biseautés « HUD », typographie technique), en CSS seul ; thèmes sombre et clair conservés.
+- Emblème vectoriel original (pneu en pistes de circuit et bouclier) ; marque d’entreprise facultative injectée au build local (`BRAND_NAME`, `BRAND_LOGO`), validée et jamais versionnée.
+- Barres de sévérité colorées par niveau ; arbre de processus aux couleurs du thème ; menu latéral fixe au défilement.
+
 ### Performances
 - Analyse de 25 000 incidents ≈ 30 % plus rapide (construction des incidents 2,2 s → 0,95 s) ; export XLSX 3,7 s → 2,9 s. Mesures et méthode : `docs/PERFORMANCE.md`.
 

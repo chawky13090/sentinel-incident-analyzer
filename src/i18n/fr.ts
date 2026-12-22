@@ -34,7 +34,7 @@ export const fr = {
   search: 'Recherche globale (incident, poste, utilisateur, hash, commande…)',
   demoBanner: 'MODE DÉMONSTRATION — données entièrement synthétiques, sans lien avec une entreprise réelle.',
   empty: 'Aucune donnée importée. Importez des exports SentinelOne ou lancez le mode démonstration.',
-  theme: 'Basculer le thème clair / sombre'
+  theme: 'Changer de thème (cyber, sombre, clair)'
 } as const;
 
 export type Dict = typeof fr;

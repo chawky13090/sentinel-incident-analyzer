@@ -11,8 +11,13 @@ const URL_ATTRS = new Set(['href', 'src', 'xlink:href', 'action']);
 export function setAttr(node: Element, k: string, v: string | number | boolean): void {
   if (ATTR_DENY.test(k)) throw new Error(`Attribut interdit : ${k}`);
   const s = String(v);
-  if (URL_ATTRS.has(k.toLowerCase()) && !/^(#|blob:|data:image\/png;base64,)/.test(s))
-    throw new Error(`URL non autorisée pour ${k}`);
+  const lk = k.toLowerCase();
+  if (URL_ATTRS.has(lk) && !/^(#|blob:|data:image\/png;base64,)/.test(s)) {
+    // Logo de marque : images data: affichées dans <img> (contexte inerte), attribut src uniquement.
+    const brandImg =
+      lk === 'src' && node.localName === 'img' && /^data:image\/(webp|svg\+xml);base64,/.test(s);
+    if (!brandImg) throw new Error(`URL non autorisée pour ${k}`);
+  }
   if (v === true) node.setAttribute(k, '');
   else node.setAttribute(k, s);
 }

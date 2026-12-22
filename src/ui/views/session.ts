@@ -1,3 +1,4 @@
+import type { Theme } from '../../application/store';
 import { APP_VERSION, CASE_SCHEMA, ENGINE_VERSION, PARSER_VERSION } from '../../domain/version';
 import { download, MIME } from '../../infrastructure/download';
 import { sha256Hex } from '../../infrastructure/sha256';
@@ -135,6 +136,7 @@ export function settingsView(ctx: Ctx): HTMLElement {
   );
   const theme = select(
     [
+      ['cyber', 'Cyber (par défaut)'],
       ['auto', 'Automatique (système)'],
       ['light', 'Clair'],
       ['dark', 'Sombre']
@@ -161,7 +163,7 @@ export function settingsView(ctx: Ctx): HTMLElement {
       analyst: analyst.value.trim(),
       assumedOffsetMinutes: Number(offset.value),
       dayFirst: dayFirst.value === '1',
-      theme: theme.value as 'auto' | 'light' | 'dark',
+      theme: theme.value as Theme,
       limits: clampLimits({
         ...lim,
         maxFileBytes: Number(maxMb.value) * 1048576,
