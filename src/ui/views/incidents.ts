@@ -1,3 +1,4 @@
+import { verdictPanel } from './verdict';
 import type { Incident, ProcessInfo, TriageStatus } from '../../domain/types';
 import { SEVERITIES, TRIAGE_STATUSES } from '../../domain/types';
 import { t } from '../../i18n/fr';
@@ -153,6 +154,7 @@ export function incidentsView(ctx: Ctx, query = ''): HTMLElement {
 }
 
 const TABS: [string, string][] = [
+  ['verdict', 'Verdict & rapport'],
   ['overview', 'Synthèse'],
   ['threat', 'Menace'],
   ['processes', 'Processus & arbre'],
@@ -166,7 +168,7 @@ const TABS: [string, string][] = [
   ['raw', 'Données brutes']
 ];
 
-export function incidentView(ctx: Ctx, uid: string, tab = 'overview'): HTMLElement {
+export function incidentView(ctx: Ctx, uid: string, tab = 'verdict'): HTMLElement {
   const s = ctx.store.get();
   const a = s.analysis;
   const inc = a?.incidents.find((i) => i.uid === uid);
@@ -256,6 +258,8 @@ function renderTab(ctx: Ctx, inc: Incident, tab: string): HTMLElement {
   const a = s.analysis!;
   const tri = s.triage.get(inc.uid) ?? emptyTriage();
   switch (tab) {
+    case 'verdict':
+      return verdictPanel(ctx, inc);
     case 'threat':
       return threatPanel(a.threats.get(inc.uid)!, inc);
     case 'processes': {
@@ -362,10 +366,15 @@ function renderTab(ctx: Ctx, inc: Incident, tab: string): HTMLElement {
           'Indicateurs comportementaux fournis par la source',
           inc.indicators.length
             ? dataTable(
-                inc.indicators,
+                [...inc.indicators].sort((x, y) => (x.at ?? '').localeCompare(y.at ?? '')),
                 [
-                  { label: 'Catégorie', value: (i) => i.category ?? '' },
-                  { label: 'Description', value: (i) => i.description },
+                  { label: 'Horodatage', value: (i) => i.at ?? '' },
+                  { label: 'Catégorie / sévérité', value: (i) => i.category ?? '' },
+                  {
+                    label: 'Description',
+                    value: (i) => (i.detail ? `${i.description} — ${i.detail}` : i.description)
+                  },
+                  { label: 'Processus observés', value: (i) => (i.observables ?? []).join(', ') },
                   {
                     label: 'Tactiques / techniques',
                     value: (i) => i.tactics.map((x) => `${x.tactic}: ${x.techniques.join(', ')}`).join(' ; ')

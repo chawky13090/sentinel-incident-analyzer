@@ -1,6 +1,7 @@
 import { threatsView } from './views/threats';
 import { brandBlock } from './brand';
 import type { Store } from '../application/store';
+import type { AutoSave, AutoSaveStatus } from '../session/autosave';
 import { t } from '../i18n/fr';
 import { APP_VERSION } from '../domain/version';
 import { button, clear, el } from './dom';
@@ -29,8 +30,11 @@ const NAV: [Route['name'], string][] = [
   ['settings', t.nav.settings]
 ];
 
+const fmtDate = (iso: string): string =>
+  new Date(iso).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'medium' });
+
 /** Coquille applicative : navigation latérale, recherche globale, thème, bannières d'état. */
-export function mountApp(root: HTMLElement, store: Store): void {
+export function mountApp(root: HTMLElement, store: Store, autosave: AutoSave): void {
   let route: Route = { name: 'dashboard' };
   const main = el('main', { id: 'main', class: 'main', tabindex: -1 });
   const nav = el('nav', { class: 'sidebar', 'aria-label': 'Navigation principale' });
@@ -69,7 +73,9 @@ export function mountApp(root: HTMLElement, store: Store): void {
     el('div', { class: 'layout' }, nav, el('div', { class: 'content' }, banner, progress, main))
   );
 
-  const ctx: Ctx = { store, go };
+  const ctx: Ctx = { store, autosave, go };
+  let pendingSave: string | null = null;
+  const saveLine = el('span', {});
   function go(r: Route): void {
     route = r;
     render();
@@ -87,6 +93,24 @@ export function mountApp(root: HTMLElement, store: Store): void {
       pref === 'dark' || (pref === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.dataset['theme'] = dark ? 'dark' : 'light';
   }
+
+  function updateSaveLine(st: AutoSaveStatus): void {
+    const base = 'Hors ligne · aucune donnée transmise · ';
+    saveLine.textContent =
+      st.state === 'on'
+        ? `${base}sauvegarde automatique chiffrée active${st.savedAt ? ` (dernière : ${fmtDate(st.savedAt)})` : ''}`
+        : st.state === 'error'
+          ? `${base}ÉCHEC de la sauvegarde automatique : ${st.message}`
+          : `${base}session en mémoire uniquement (non sauvegardée)`;
+  }
+  autosave.onStatus((st) => {
+    if (st.state === 'on' && st.savedAt) pendingSave = st.savedAt;
+    updateSaveLine(st);
+  });
+  void autosave.pending().then((d) => {
+    pendingSave = d;
+    if (d) render();
+  });
 
   function render(): void {
     const s = store.get();
@@ -106,13 +130,23 @@ export function mountApp(root: HTMLElement, store: Store): void {
     }
     clear(banner);
     if (s.mode === 'demo') banner.append(el('div', { class: 'banner demo', role: 'note' }, t.demoBanner));
-    banner.append(
-      el(
-        'div',
-        { class: 'banner offline', role: 'note' },
-        'Hors ligne · aucune donnée transmise · session en mémoire uniquement'
-      )
-    );
+    if (pendingSave && s.mode === 'empty')
+      banner.append(
+        el(
+          'div',
+          { class: 'banner demo', role: 'note' },
+          `Une session sauvegardée (chiffrée) du ${fmtDate(pendingSave)} est disponible. `,
+          button('Reprendre ou supprimer…', () => go({ name: 'session' }), 'btn btn-small')
+        )
+      );
+    updateSaveLine(autosave.status());
+    const offline = el('div', { class: 'banner offline', role: 'note' }, saveLine);
+    if (s.mode === 'investigation' && autosave.status().state === 'off')
+      offline.append(
+        ' ',
+        button('Activer la sauvegarde', () => go({ name: 'session' }), 'btn btn-small')
+      );
+    banner.append(offline);
     clear(progress);
     if (s.busy)
       progress.append(

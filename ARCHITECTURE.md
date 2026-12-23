@@ -41,7 +41,7 @@ Graphe de dépendances orienté vers le domaine ; aucune dépendance du métier 
       Store --makeCaseFile()--> JSON [--encryptText()--> AES-256-GCM] --> téléchargement volontaire
 ```
 
-Aucun flux réseau. Aucun stockage persistant. Les seules sorties sont des téléchargements déclenchés par l’utilisateur et le presse-papiers (action explicite).
+Aucun flux réseau. Aucun stockage persistant en clair : la sauvegarde automatique facultative (`session/autosave.ts`) n’écrit dans IndexedDB qu’une enveloppe AES-256-GCM, la clé non extractible restant en mémoire. Les seules sorties sont des téléchargements déclenchés par l’utilisateur et le presse-papiers (action explicite).
 
 ## 4. Choix techniques justifiés
 

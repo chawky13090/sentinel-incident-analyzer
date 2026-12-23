@@ -88,6 +88,19 @@ export function assess(inc: Incident, findings: readonly RuleFinding[]): ThreatA
       add(fam, Math.max(0, eff), `${f.ruleId} — ${f.title}`);
     }
 
+  // (3) Indicateurs comportementaux de la source : indices observés, poids faible, plafonné.
+  const fromInd = new Map<FamilyId, number>();
+  for (const ind of inc.indicators) {
+    const text = `${ind.description} ${ind.detail ?? ''}`.toLowerCase().slice(0, 1000);
+    for (const [re, fam] of SOURCE_KEYWORDS) {
+      if (!re.test(text)) continue;
+      const n = fromInd.get(fam) ?? 0;
+      if (n >= 3) continue;
+      fromInd.set(fam, n + 1);
+      add(fam, 1, `Indicateur SentinelOne : « ${ind.description.slice(0, 80)} »`);
+    }
+  }
+
   const scores: FamilyScore[] = [...acc.entries()]
     .map(([family, v]) => ({ family, score: v.score, reasons: v.reasons }))
     .sort(

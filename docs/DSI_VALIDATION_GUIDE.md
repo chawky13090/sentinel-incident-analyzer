@@ -14,7 +14,7 @@ Ce guide permet à la DSI / RSSI de vérifier indépendamment l’outil avant to
 ## 3. Comportement dynamique (poste de test isolé)
 - [ ] Ouvrir le fichier dans Edge, Chrome, Firefox **avec les politiques de l’entreprise** ; F12 → onglet Réseau : seule la ressource `file://` initiale doit apparaître, y compris après import, rapports et exports.
 - [ ] Console : aucune violation CSP en usage normal.
-- [ ] Application → Stockage : LocalStorage, SessionStorage, IndexedDB, Cookies, Cache, Service Workers **vides** après usage.
+- [ ] Application → Stockage : LocalStorage, SessionStorage, Cookies, Cache, Service Workers **vides** après usage. IndexedDB : vide si la sauvegarde automatique n’est pas activée ; sinon, une seule entrée `sentinel-incident-analyzer/autosave` contenant uniquement une enveloppe chiffrée `SIA-ENC1` (aucune donnée en clair). « Effacer la session et sa sauvegarde » la supprime.
 - [ ] Vérifier que l’EDR ne signale pas l’ouverture du fichier (aucun processus enfant, aucun accès hors du navigateur).
 - [ ] Importer `fixtures/malformed/*` : erreurs contrôlées, aucune exécution (`xss_payloads.json` affiché comme texte).
 

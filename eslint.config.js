@@ -43,5 +43,21 @@ export default tseslint.config(
       globals: { process: 'readonly', console: 'readonly', Buffer: 'readonly', URL: 'readonly' }
     },
     rules: { 'security/detect-non-literal-fs-filename': 'off', 'security/detect-child-process': 'off' }
+  },
+  {
+    // Seule exception au « pas de stockage persistant » : la sauvegarde automatique chiffrée
+    // (AES-256-GCM, aucune donnée en clair). Voir THREAT_MODEL.md.
+    files: ['src/session/autosave.ts'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        'localStorage',
+        'sessionStorage',
+        'fetch',
+        'XMLHttpRequest',
+        'WebSocket',
+        'EventSource'
+      ]
+    }
   }
 );

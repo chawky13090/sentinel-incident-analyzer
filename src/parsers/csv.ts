@@ -5,6 +5,27 @@ export interface CsvResult {
   readonly header: readonly string[];
   readonly rows: readonly (readonly string[])[];
   readonly issues: readonly string[];
+  /** Préambule « Clé: valeur » placé avant l'en-tête (rapports Kill/Quarantine SentinelOne). */
+  readonly preamble?: Readonly<Record<string, string>>;
+}
+
+const PREAMBLE_LINE = /^\s*([A-Za-z][A-Za-z0-9 _()-]{0,63}):\s?(.*)$/;
+
+/**
+ * Reconnaît un préambule SentinelOne : une première ligne d'une seule cellule faite de lignes
+ * « Clé: valeur », suivie d'une ligne à plusieurs colonnes (le véritable en-tête).
+ */
+function parsePreamble(first: readonly string[] | undefined, next: readonly string[] | undefined) {
+  if (!first || first.length !== 1 || !next || next.length < 2) return undefined;
+  const lines = first[0]!.split(/\r?\n/).filter((l) => l.trim() !== '');
+  if (lines.length === 0 || lines.length > 50) return undefined;
+  const out: Record<string, string> = Object.create(null) as Record<string, string>;
+  for (const l of lines) {
+    const m = PREAMBLE_LINE.exec(l);
+    if (!m) return undefined;
+    out[m[1]!.trim()] = m[2]!.trim();
+  }
+  return out;
 }
 
 const CANDIDATES = [',', ';', '\t', '|'];
@@ -92,6 +113,8 @@ export function parseCsv(text: string, limits: Limits, delimiter = detectDelimit
   if (field !== '' || row.length > 0) pushRow();
   if (truncatedFields > 0)
     issues.push(`${truncatedFields} champ(s) tronqué(s) à ${limits.maxFieldChars} caractères.`);
+  const preamble = parsePreamble(rows[0], rows[1]);
+  if (preamble) rows.shift();
   const header = (rows.shift() ?? []).map((h, i) => h.trim() || `colonne_${i + 1}`);
   const seen = new Map<string, number>();
   const uniqueHeader = header.map((h) => {
@@ -102,5 +125,7 @@ export function parseCsv(text: string, limits: Limits, delimiter = detectDelimit
   let ragged = 0;
   for (const r of rows) if (r.length !== uniqueHeader.length) ragged++;
   if (ragged > 0) issues.push(`${ragged} ligne(s) avec un nombre de colonnes différent de l'en-tête.`);
-  return { delimiter, header: uniqueHeader, rows, issues };
+  return preamble
+    ? { delimiter, header: uniqueHeader, rows, issues, preamble }
+    : { delimiter, header: uniqueHeader, rows, issues };
 }

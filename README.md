@@ -1,7 +1,7 @@
 # Sentinel Incident Analyzer
 
 Outil SOC **autonome, hors ligne et passif** d’aide à l’investigation des incidents issus d’exports **SentinelOne**.
-Il se présente sous la forme d’un **unique fichier HTML** (`dist/Sentinel_Incident_Analyzer.html`) ouvert localement dans un navigateur : aucune installation, aucun droit administrateur, aucun serveur, aucune connexion réseau, aucune télémétrie, aucun stockage persistant automatique.
+Il se présente sous la forme d’un **unique fichier HTML** (`dist/Sentinel_Incident_Analyzer.html`) ouvert localement dans un navigateur : aucune installation, aucun droit administrateur, aucun serveur, aucune connexion réseau, aucune télémétrie. Rien n’est stocké sans action de l’analyste : la sauvegarde automatique est facultative, activée par une phrase de passe, et n’écrit que des données chiffrées (AES-256-GCM) dans le navigateur.
 
 > Outil complémentaire : il ne remplace pas la console SentinelOne, n’interagit jamais avec l’EDR et ne modifie aucun poste. La validation interne décrite ici **ne vaut pas autorisation de déploiement** : celle-ci relève de la DSI (voir `docs/DSI_VALIDATION_GUIDE.md`).
 

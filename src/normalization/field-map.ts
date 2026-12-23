@@ -97,7 +97,7 @@ export const FIELD_ALIASES: Readonly<Record<CanonicalField, readonly string[]>> 
     'rulename'
   ],
   severity: ['severity', 'threatseverity', 'risklevel'],
-  classification: ['threatinfo.classification', 'classification'],
+  classification: ['threatinfo.classification', 'classification', 'classificationnomdufichier'],
   confidence: ['threatinfo.confidencelevel', 'confidencelevel', 'confidence'],
   detectedAt: [
     'threatinfo.identifiedat',
@@ -197,8 +197,15 @@ export const FIELD_ALIASES: Readonly<Record<CanonicalField, readonly string[]>> 
   status: ['threatinfo.incidentstatus', 'incidentstatus', 'status'],
   mitigationStatus: ['threatinfo.mitigationstatus', 'mitigationstatus'],
   analystVerdict: ['threatinfo.analystverdict', 'analystverdict', 'verdict'],
-  action: ['action', 'mitigationaction', 'actiontype'],
-  actionAt: ['mitigationstartedat', 'mitigationendedat', 'actiontime', 'killedat', 'quarantinedat'],
+  action: ['action', 'mitigationaction', 'actiontype', 'mitigationname'],
+  actionAt: [
+    'timestamputc',
+    'mitigationstartedat',
+    'mitigationendedat',
+    'actiontime',
+    'killedat',
+    'quarantinedat'
+  ],
   url: ['url', 'requesturl'],
   domain: ['domain', 'dnsrequest', 'dns', 'hostnamerequested'],
   remoteIp: ['remoteip', 'dstip', 'destinationip', 'dstipaddress']

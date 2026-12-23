@@ -54,7 +54,7 @@ Linux (Parrot 7), Node.js 20.19, npm 9 (Debian), Chrome et Firefox installés, L
 | ENF-01 | Fichier HTML unique autonome, ouverture `file://` sans serveur | E2E |
 | ENF-02 | Aucune installation, aucun privilège, aucun runtime | conception |
 | ENF-03 | Aucune connexion réseau / télémétrie / CDN | E2E, `verify-dist` |
-| ENF-04 | Aucun stockage persistant automatique | `verify-dist` |
+| ENF-04 | Aucun stockage persistant en clair ; sauvegarde automatique uniquement chiffrée, sur activation explicite | `verify-dist`, `tests/integration/autosave.test.ts` |
 | ENF-05 | CSP restrictive testée | E2E, `verify-dist` |
 | ENF-06 | Données importées traitées comme non fiables | tests sécurité |
 | ENF-07 | Accessibilité clavier, contrastes, responsive | E2E clavier, CSS (thèmes, ≤ 900 px) |

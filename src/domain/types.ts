@@ -86,6 +86,12 @@ export interface BehaviorIndicator {
   readonly description: string;
   readonly tactics: readonly { tactic: string; techniques: readonly string[] }[];
   readonly source: Provenance;
+  /** Format « indicators » récent : sévérité, horodatage et processus observés de l'indicateur. */
+  readonly severity?: string;
+  readonly at?: string;
+  readonly detail?: string;
+  readonly observables?: readonly string[];
+  readonly agentUuid?: string;
 }
 
 export interface MitigationAction {

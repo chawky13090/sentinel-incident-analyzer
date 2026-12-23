@@ -650,5 +650,6 @@ export const SOURCE_KEYWORDS: readonly (readonly [RegExp, FamilyId])[] = [
   [/hack ?tool/, 'hacktool'],
   [/phish|maldoc|macro/, 'phishing'],
   [/dropper|downloader|loader|trojan/, 'loader'],
-  [/fileless|lolbin|living ?off/, 'fileless']
+  [/fileless|lolbin|living ?off|\.?net assembly|reflective|in-?memory|code cave/, 'fileless'],
+  [/(encoded|obfuscated) (powershell|cmd)|execution policy/, 'suspicious-script']
 ];

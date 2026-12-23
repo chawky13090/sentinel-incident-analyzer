@@ -1107,3 +1107,76 @@ svg.chart {
   line-height: 1.6;
   white-space: pre-wrap;
 }
+
+/* Verdict & rapport */
+.verdict-head {
+  border: 1px solid var(--border, #2a3a4a);
+  border-left-width: 6px;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.verdict-head p {
+  margin: 8px 0;
+}
+.verdict-label {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.verdict-malicious {
+  border-left-color: #ff4d6d;
+}
+.verdict-malicious .verdict-label {
+  color: #ff4d6d;
+}
+.verdict-suspicious {
+  border-left-color: #ffb347;
+}
+.verdict-suspicious .verdict-label {
+  color: #ffb347;
+}
+.verdict-benign {
+  border-left-color: #4cd97b;
+}
+.verdict-benign .verdict-label {
+  color: #4cd97b;
+}
+.verdict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.verdict-args {
+  list-style: none;
+  padding: 0;
+}
+.verdict-args li {
+  margin: 6px 0;
+}
+.verdict-args .w {
+  color: var(--accent, #00e5ff);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+.verdict-timeline li,
+.verdict-todo li {
+  margin: 6px 0;
+}
+.contain-contained {
+  color: #4cd97b;
+  font-weight: 600;
+}
+.contain-partial {
+  color: #ffb347;
+  font-weight: 600;
+}
+.contain-none {
+  color: #ff4d6d;
+  font-weight: 600;
+}
+.hunt {
+  margin: 6px 0;
+  word-break: break-all;
+}

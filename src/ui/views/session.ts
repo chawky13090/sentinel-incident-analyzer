@@ -9,6 +9,117 @@ import { button, el } from '../dom';
 import { card, checkbox, field, input, kv, select, toast } from '../components';
 import type { Ctx } from '../context';
 
+function autosaveCard(ctx: Ctx): HTMLElement {
+  const st = ctx.autosave.status();
+  const mode = ctx.store.get().mode;
+  const body = el('div', {});
+  const c = card(
+    'Sauvegarde automatique chiffrée',
+    el(
+      'p',
+      {},
+      'Après chaque modification, la session (fichiers importés, qualifications, commentaires, associations) est chiffrée puis enregistrée dans ce navigateur. Elle survit à la fermeture de l’onglet ou à un plantage. Rien n’est transmis.'
+    ),
+    el(
+      'p',
+      { class: 'muted' },
+      `Chiffrement AES-256-GCM, clé dérivée de la phrase de passe (PBKDF2-SHA-256, ${KDF_ITERATIONS.toLocaleString('fr-FR')} itérations). La phrase de passe n’est jamais enregistrée : perdue, la sauvegarde est irrécupérable. Le mode démonstration n’est jamais sauvegardé et n’écrase pas une sauvegarde existante.`
+    ),
+    body
+  );
+  const run = async (fn: () => Promise<void>, ok: string): Promise<void> => {
+    try {
+      await fn();
+      toast(ok);
+      ctx.go({ name: 'session' });
+    } catch (e) {
+      toast(e instanceof Error ? e.message : 'Opération impossible.');
+    }
+  };
+  if (st.state === 'on') {
+    body.append(
+      el(
+        'p',
+        {},
+        `Active${st.savedAt ? ` — dernière sauvegarde : ${new Date(st.savedAt).toLocaleString('fr-FR')}` : ''}.`
+      ),
+      button(
+        'Sauvegarder maintenant',
+        () => void run(() => ctx.autosave.saveNow(), 'Session sauvegardée.'),
+        'btn'
+      ),
+      button(
+        'Arrêter la sauvegarde automatique',
+        () =>
+          void run(
+            () => Promise.resolve(ctx.autosave.stop()),
+            'Sauvegarde automatique arrêtée (la dernière sauvegarde est conservée).'
+          ),
+        'btn'
+      )
+    );
+  } else if (st.state === 'error') {
+    body.append(el('p', { class: 'warn' }, `Échec : ${st.message}`));
+  }
+  if (st.state !== 'on') {
+    const p1 = input('', 'password', {
+      autocomplete: 'new-password',
+      'aria-label': 'Nouvelle phrase de passe'
+    });
+    const p2 = input('', 'password', { autocomplete: 'new-password', 'aria-label': 'Confirmation' });
+    const enable = (): void => {
+      if (p1.value !== p2.value) return void toast('Les deux phrases de passe diffèrent.');
+      void run(() => ctx.autosave.enable(p1.value), 'Sauvegarde automatique activée.');
+    };
+    body.append(
+      el('h4', {}, 'Activer'),
+      field('Phrase de passe (≥ 12 caractères)', p1),
+      field('Confirmer la phrase de passe', p2),
+      button('Activer la sauvegarde automatique', enable, 'btn btn-primary'),
+      mode === 'demo'
+        ? el(
+            'p',
+            { class: 'muted' },
+            'En mode démonstration, la sauvegarde démarrera dès l’import de vrais fichiers.'
+          )
+        : el('span', {})
+    );
+  }
+  void ctx.autosave.pending().then((savedAt) => {
+    if (!savedAt || ctx.autosave.status().state === 'on') return;
+    const pr = input('', 'password', {
+      autocomplete: 'current-password',
+      'aria-label': 'Phrase de passe de la sauvegarde'
+    });
+    body.append(
+      el('h4', {}, 'Session sauvegardée'),
+      el(
+        'p',
+        {},
+        `Sauvegarde du ${new Date(savedAt).toLocaleString('fr-FR')}.` +
+          (mode === 'investigation' && st.state !== 'on'
+            ? ' Attention : la reprendre remplace la session affichée.'
+            : '')
+      ),
+      field('Phrase de passe', pr),
+      button(
+        'Reprendre cette session',
+        () =>
+          void run(async () => {
+            await ctx.autosave.resume(pr.value);
+          }, 'Session reprise ; la sauvegarde automatique continue.'),
+        'btn btn-primary'
+      ),
+      button(
+        'Supprimer la sauvegarde',
+        () => void run(() => ctx.autosave.discard(), 'Sauvegarde supprimée.'),
+        'btn btn-danger'
+      )
+    );
+  });
+  return c;
+}
+
 export function sessionView(ctx: Ctx): HTMLElement {
   const s = ctx.store.get();
   const pass = input('', 'password', { autocomplete: 'new-password', 'aria-label': 'Phrase de passe' });
@@ -74,7 +185,12 @@ export function sessionView(ctx: Ctx): HTMLElement {
         ['Parseurs', PARSER_VERSION],
         ['Moteur d’analyse', ENGINE_VERSION],
         ['Schéma de dossier', CASE_SCHEMA],
-        ['Stockage', 'Mémoire vive uniquement (aucun stockage persistant automatique)']
+        [
+          'Stockage',
+          ctx.autosave.status().state === 'on'
+            ? 'Mémoire vive + sauvegarde automatique chiffrée (IndexedDB du navigateur)'
+            : 'Mémoire vive uniquement (sauvegarde automatique non activée)'
+        ]
       ]),
       el(
         'p',
@@ -82,15 +198,20 @@ export function sessionView(ctx: Ctx): HTMLElement {
         'La réinitialisation libère les références aux données ; elle ne garantit pas l’effacement physique de la mémoire ni l’absence de traces du navigateur ou du système (fichiers téléchargés, mémoire d’échange).'
       ),
       button(
-        'Effacer la session (réinitialisation complète)',
+        'Effacer la session et sa sauvegarde',
         () => {
+          const done = ctx.autosave.discard();
           ctx.store.reset();
-          toast('Session effacée.');
           ctx.go({ name: 'dashboard' });
+          void done.then(
+            () => toast('Session et sauvegarde effacées.'),
+            () => toast('Session effacée ; la suppression de la sauvegarde a échoué.')
+          );
         },
         'btn btn-danger'
       )
     ),
+    autosaveCard(ctx),
     card(
       'Exporter le dossier d’investigation',
       el(

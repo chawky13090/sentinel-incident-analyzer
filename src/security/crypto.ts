@@ -65,6 +65,40 @@ export async function encryptText(
   };
 }
 
+/** Clé de session dérivée une seule fois (non extractible), réutilisée pour chaque sauvegarde. */
+export interface SessionKey {
+  readonly key: CryptoKey;
+  readonly salt: Uint8Array;
+  readonly iterations: number;
+}
+
+export async function deriveSessionKey(password: string, iterations = KDF_ITERATIONS): Promise<SessionKey> {
+  if (password.length < 12) throw new Error('La phrase de passe doit comporter au moins 12 caractères.');
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  return { key: await deriveKey(password, salt, iterations), salt, iterations };
+}
+
+/** Chiffre avec une clé de session : IV aléatoire neuf à chaque appel. Déchiffrable par `decryptText`. */
+export async function encryptWithKey(plain: string, k: SessionKey): Promise<EncryptedEnvelope> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(
+    await subtle().encrypt(
+      { name: 'AES-GCM', iv: iv as BufferSource },
+      k.key,
+      new TextEncoder().encode(plain)
+    )
+  );
+  return {
+    format: MAGIC,
+    kdf: 'PBKDF2-SHA256',
+    iterations: k.iterations,
+    cipher: 'AES-256-GCM',
+    salt: b64(k.salt),
+    iv: b64(iv),
+    data: b64(ct)
+  };
+}
+
 export function isEnvelope(v: unknown): v is EncryptedEnvelope {
   return v !== null && typeof v === 'object' && (v as Record<string, unknown>)['format'] === MAGIC;
 }

@@ -20,7 +20,7 @@ Code source `src/` (≈ 8 800 lignes TypeScript après formatage ; ≈ 1 100 lig
 | Encodages invalides / binaires / fichiers tronqués | Fixtures | Erreurs contrôlées, autres fichiers non affectés |
 | Injection CSV/XLSX | Tests + openpyxl | Neutralisée (CSV), absente (XLSX) |
 | Contenu actif dans PDF/DOCX/HTML | Recherche de marqueurs, analyse des relations OOXML | Aucun |
-| Stockage persistant | Analyse statique | Aucun |
+| Stockage persistant | Analyse statique | IndexedDB limité au module de sauvegarde chiffrée ; aucun autre |
 | Cryptographie | Revue de conception, tests (aller-retour, mauvaise clé, altération, paramètres hostiles) | Conforme à la conception documentée |
 | Dépendances | `npm audit`, licences, SBOM | 0 vulnérabilité ; licences autorisées ; 0 dépendance runtime |
 | Secrets | Scan | Aucun |

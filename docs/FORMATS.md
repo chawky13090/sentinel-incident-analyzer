@@ -27,7 +27,10 @@
 
 - Enregistrements partageant un **Threat ID** → un seul incident (valeurs divergentes signalées).
 - Lignes **Kill/Quarantine** → incident de même Threat ID, sinon même hash + même poste ; à défaut incident distinct marqué incomplet. Action lue dans la colonne `Action` (observé) ou déduite du type de rapport (déduit).
-- **Indicateurs** → par Threat ID présent dans le fichier ou association manuelle (vue Importation).
+- **Indicateurs** → par Threat ID présent dans le fichier ou association manuelle (vue Importation) ; à défaut, rattachement automatique **déduit** si un seul incident existe ou si les processus observés (`observables[].value`) désignent un seul incident ; en cas d’égalité, rien n’est rattaché.
+- **Format « indicators » récent** (`type`, `message`, `severity`, `eventTime`, `attacks[].tactic/technique`, `observables[]`, `eventSearchParams.filter`) : description = `type`, techniques MITRE observées, UUID d’agent extrait du filtre.
+- **Rapports Kill/Quarantine réels** : préambule « Clé: valeur » dans une première cellule multiligne → appliqué à chaque ligne ; classification extraite du nom `…_report_for_<menace>_<classification>_<HH_MM>_<Mon_JJ_AAAA>.csv` ; `Timestamp (UTC)` = horodatage de l’action.
+- **Valeurs déduites en l’absence de source** : sévérité = plus élevée des indicateurs ; horodatage = premier indicateur ou première action ; utilisateur = profil d’un chemin `\Users\<profil>\` ; poste = UUID de l’agent. Toujours marquées « Déduit ».
 - **Processus** en tableau (`processes[]`, `children[]`, …) : éléments portant un `pid` ; liens parent/enfant uniquement par PPID correspondant à un PID **unique** de l’incident.
 - Tableaux `mitigationStatus[]` / `mitigation*[]` : `action`, `status`, `mitigationStartedAt`.
 

@@ -200,6 +200,10 @@ function indicatorsFrom(
     });
   }
   if (out.length === 0 && topLevel) {
+    const v2 = indicatorV2(fields, src);
+    if (v2) return [v2];
+  }
+  if (out.length === 0 && topLevel) {
     const desc = ix.fields.find((f) => normKey(f.path) === 'description');
     const cat = ix.fields.find((f) => normKey(f.path) === 'category');
     if (desc) {
@@ -207,6 +211,104 @@ function indicatorsFrom(
       if (cat) top.set('category', cat);
       fromItem(top, fields, '');
     }
+  }
+  return out;
+}
+
+/**
+ * Format d'export « indicators » récent de SentinelOne : un enregistrement par indicateur
+ * (type, message, severity, eventTime, attacks[].tactic/technique, observables[]).
+ */
+function indicatorV2(fields: readonly FlatField[], src: (p: string) => Provenance): BehaviorIndicator | null {
+  const top = (k: string): FlatField | undefined => fields.find((f) => normKey(f.path) === k);
+  const type = top('type');
+  if (
+    !type ||
+    !fields.some((f) => /^(attacks|observables)\[/.test(f.path) || normKey(f.path) === 'eventtime')
+  )
+    return null;
+  const tactics = new Map<string, string[]>();
+  for (const f of fields) {
+    const m = /^attacks\[(\d+)\]\.tactic\.name$/.exec(f.path);
+    if (!m) continue;
+    const at = `attacks[${m[1]!}].technique`;
+    const uid = fields.find((x) => x.path === `${at}.uid`)?.value.trim() ?? '';
+    const name = fields.find((x) => x.path === `${at}.name`)?.value.trim() ?? '';
+    const list = tactics.get(f.value.trim()) ?? [];
+    const tech = [uid, name].filter(Boolean).join(' ');
+    if (tech && !list.includes(tech)) list.push(tech);
+    tactics.set(f.value.trim(), list);
+  }
+  const observables = fields
+    .filter((f) => /^observables\[\d+\]\.value$/.test(f.path))
+    .map((f) => f.value.trim())
+    .filter(Boolean);
+  const sev = top('severity')?.value.trim();
+  const at = top('eventtime')?.value.trim();
+  const detail = top('message')?.value.trim();
+  const filter = fields.find((f) => /^eventsearchparams\.filter$/i.test(f.path))?.value ?? '';
+  const agentUuid = /agent\.uuid\s*=\s*["']([0-9a-f]{16,64})["']/i.exec(filter)?.[1];
+  return {
+    description: type.value.trim(),
+    category: sev,
+    tactics: [...tactics].map(([tactic, techniques]) => ({ tactic, techniques })),
+    source: src(type.path),
+    ...(sev ? { severity: sev } : {}),
+    ...(at ? { at } : {}),
+    ...(detail ? { detail: detail.slice(0, 2000) } : {}),
+    ...(observables.length ? { observables: observables.slice(0, 50) } : {}),
+    ...(agentUuid ? { agentUuid } : {})
+  };
+}
+
+const baseName = (v: string): string => (v.split(/[\\/]/).pop() ?? v).trim().toLowerCase();
+
+/**
+ * Rattachement automatique (déduit) d'un fichier d'indicateurs sans Threat ID ni association
+ * manuelle : s'il n'existe qu'un incident, ou si les processus observés désignent un seul incident
+ * (nom de menace, processus ou chemins de fichiers). En cas d'ambiguïté, rien n'est rattaché.
+ */
+function autoLinkIndicators(
+  pending: readonly { ix: FieldIndex; rec: RawRecord; fields: FlatField[] }[],
+  drafts: readonly Draft[],
+  manual: Readonly<Record<string, string>>
+): Map<string, Draft> {
+  const out = new Map<string, Draft>();
+  const live = drafts.filter((d) => d.idx.length > 0);
+  if (live.length === 0) return out;
+  const names = new Map<string, Set<string>>();
+  for (const p of pending) {
+    if (p.ix.find('threatId') || manual[p.rec.fileId]) continue;
+    const set = names.get(p.rec.fileId) ?? new Set<string>();
+    for (const f of p.fields) if (/^observables\[\d+\]\.value$/.test(f.path)) set.add(baseName(f.value));
+    names.set(p.rec.fileId, set);
+  }
+  for (const [fileId, set] of names) {
+    if (live.length === 1) {
+      out.set(fileId, live[0]!);
+      continue;
+    }
+    let best: Draft | undefined;
+    let bestScore = 0;
+    let tie = false;
+    for (const d of live) {
+      const own = new Set<string>();
+      for (const ix of d.idx) {
+        for (const k of ['detectionName', 'filePath'] as const) {
+          const v = ix.find(k)?.value;
+          if (v) own.add(baseName(v));
+        }
+      }
+      for (const pr of d.processes) if (pr.name?.value) own.add(baseName(pr.name.value));
+      let score = 0;
+      for (const n of set) if (own.has(n)) score++;
+      if (score > bestScore) {
+        best = d;
+        bestScore = score;
+        tie = false;
+      } else if (score === bestScore && score > 0) tie = true;
+    }
+    if (best && !tie) out.set(fileId, best);
   }
   return out;
 }
@@ -298,15 +400,43 @@ function finalize(d: Draft, opts: BuildOptions): Incident {
           note: 'Horodatage non reconnu.'
         };
   }
+  if (!detectedAt) {
+    const times = [...d.indicators.map((i) => i.at), ...d.mitigations.map((m) => m.at ?? m.atRaw)]
+      .map((v) => (v ? normalizeTime(v, opts.assumedOffsetMinutes, opts.dayFirst).iso : null))
+      .filter((v): v is string => !!v)
+      .sort();
+    if (times[0])
+      detectedAt = {
+        value: times[0],
+        certainty: 'deduced',
+        sources: d.indicators[0] ? [d.indicators[0].source] : [],
+        note: 'Pas de date de détection dans les sources : premier indicateur ou première action de remédiation.'
+      };
+  }
   const sevFact = firstFact(ixs, 'severity');
+  const RANK: readonly Severity[] = ['critical', 'high', 'medium', 'low', 'info'];
+  const indSev = d.indicators
+    .map((i) => (i.severity ? parseSeverity(i.severity) : 'unknown'))
+    .filter((s) => s !== 'unknown')
+    .sort((a, b) => RANK.indexOf(a) - RANK.indexOf(b))[0];
   const severity: Fact<Severity> = sevFact
     ? { ...sevFact, value: parseSeverity(sevFact.value) }
-    : {
-        value: 'unknown',
-        certainty: 'unavailable',
-        sources: [],
-        note: 'Aucun champ de sévérité dans les sources.'
-      };
+    : indSev
+      ? {
+          value: indSev,
+          certainty: 'deduced',
+          sources: d.indicators
+            .filter((i) => i.severity)
+            .map((i) => i.source)
+            .slice(0, 5),
+          note: 'Sévérité absente de la source : la plus élevée des indicateurs comportementaux.'
+        }
+      : {
+          value: 'unknown',
+          certainty: 'unavailable',
+          sources: [],
+          note: 'Aucun champ de sévérité dans les sources.'
+        };
 
   const processes: ProcessInfo[] = [];
   ixs.forEach((ix, n) => {
@@ -380,7 +510,30 @@ function finalize(d: Draft, opts: BuildOptions): Incident {
 
   const threatId = firstFact(ixs, 'threatId');
   const detectionName = firstFact(ixs, 'detectionName');
-  const endpoint = firstFact(ixs, 'endpoint');
+  const agent = d.indicators.find((i) => i.agentUuid);
+  const endpoint: Fact | undefined =
+    firstFact(ixs, 'endpoint') ??
+    (agent
+      ? {
+          value: `Agent SentinelOne ${agent.agentUuid!}`,
+          certainty: 'deduced',
+          sources: [agent.source],
+          note: 'Nom du poste absent des fichiers importés : identifiant de l’agent (UUID) relevé dans l’export des indicateurs. Recherchez-le dans la console (Sentinels) ou importez l’export « Threats ».'
+        }
+      : undefined);
+  let user = firstFact(ixs, 'user');
+  if (!user) {
+    const hit = d.fields
+      .map((f) => ({ f, m: /\\Users\\([^\\]+)\\/i.exec(f.value) }))
+      .find((x) => x.m && !/^(public|default|all users|default user)$/i.test(x.m[1]!));
+    if (hit)
+      user = {
+        value: hit.m![1]!,
+        certainty: 'deduced',
+        sources: [hit.f.source],
+        note: 'Utilisateur absent de la source : déduit d’un chemin de fichier (dossier \\Users\\<profil>\\). À confirmer.'
+      };
+  }
   const incomplete: string[] = [];
   if (!threatId) incomplete.push('Threat ID');
   if (!detectionName) incomplete.push('Nom de détection');
@@ -397,7 +550,7 @@ function finalize(d: Draft, opts: BuildOptions): Incident {
     confidence: firstFact(ixs, 'confidence'),
     detectedAt,
     detectedAtRaw: detectedRaw?.value,
-    user: firstFact(ixs, 'user'),
+    user,
     endpoint,
     os: firstFact(ixs, 'os'),
     ips,
@@ -515,9 +668,16 @@ export function buildIncidents(
     }
   }
 
+  const autoLinks = autoLinkIndicators(pendingIndicators, order, opts.indicatorLinks);
+  for (const [fileId, d] of autoLinks) {
+    const f = fileById.get(fileId);
+    warnings.push(
+      `Indicateurs de « ${f?.name ?? fileId} » rattachés automatiquement à ${d.uid} (déduit : processus observés ou incident unique). Modifiable dans Importation.`
+    );
+  }
   for (const p of pendingIndicators) {
     const tid = p.ix.find('threatId')?.value.trim() ?? opts.indicatorLinks[p.rec.fileId];
-    const d = tid ? drafts.get(`t:${tid}`) : undefined;
+    const d = tid ? drafts.get(`t:${tid}`) : autoLinks.get(p.rec.fileId);
     const inds = indicatorsFrom(p.fields, (path) => p.ix.source(path), p.ix, true);
     if (!d) {
       unattached.set(p.rec.fileId, (unattached.get(p.rec.fileId) ?? 0) + inds.length);

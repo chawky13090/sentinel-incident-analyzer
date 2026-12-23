@@ -50,13 +50,18 @@ for (const [re, label] of [
   [/XMLHttpRequest/, 'XMLHttpRequest'],
   [/new WebSocket|EventSource|sendBeacon/, 'WebSocket/EventSource/sendBeacon'],
   [
-    /localStorage|sessionStorage|indexedDB|document\.cookie|serviceWorker|caches\.open/,
-    'stockage persistant'
+    /localStorage|sessionStorage|document\.cookie|serviceWorker|caches\.open/,
+    'stockage persistant en clair (seul IndexedDB, chiffré, est admis)'
   ],
   [/\beval\s*\(|new Function\s*\(|Function\(["'`]/, 'eval / Function'],
   [/\.innerHTML\s*=|outerHTML\s*=|insertAdjacentHTML|document\.write/, 'injection HTML']
 ])
   check(!re.test(js), `Bundle : absence de ${label}`);
+// IndexedDB n'est admis que pour la sauvegarde chiffrée : une seule ouverture de base, nommée.
+check(
+  (js.match(/indexedDB\.open\(/g) ?? []).length <= 1 && (js.match(/\bindexedDB\b/g) ?? []).length <= 2,
+  'IndexedDB limité au module de sauvegarde chiffrée'
+);
 const sums = readFileSync('dist/SHA256SUMS.txt', 'utf8');
 const digest = createHash('sha256').update(readFileSync(file)).digest('hex');
 check(sums.startsWith(digest), 'SHA256SUMS.txt correspond à l’artefact');

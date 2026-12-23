@@ -1,4 +1,5 @@
 import type { Store } from '../application/store';
+import type { AutoSave } from '../session/autosave';
 
 export type Route =
   | { name: 'dashboard' }
@@ -18,5 +19,6 @@ export type Route =
 
 export interface Ctx {
   readonly store: Store;
+  readonly autosave: AutoSave;
   go(r: Route): void;
 }

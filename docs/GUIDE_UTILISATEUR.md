@@ -10,9 +10,20 @@
 
 **Importation** → glissez-déposez ou cliquez dans la zone. Plusieurs fichiers à la fois. Pour chaque fichier : type détecté, encodage, séparateur, nombre d’enregistrements, **SHA-256**, anomalies (une erreur sur un fichier n’empêche pas les autres).
 
-- **Indicateurs non rattachés** : saisissez le Threat ID concerné.
+- **Indicateurs non rattachés** : un fichier d’indicateurs sans Threat ID est rattaché automatiquement s’il n’y a qu’un incident ou si ses processus observés désignent un seul incident (avertissement affiché) ; sinon, saisissez le Threat ID concerné.
+- **Rapports Kill/Quarantine réels** : le préambule (`Threat name`, `Threat ID`, `Mitigation name`, `Mitigation Status`) est appliqué à chaque ligne et la classification est lue dans le nom du fichier.
+- **Nom du poste et utilisateur** : absents des rapports Kill/Quarantine et de l’export « indicators ». Importez aussi l’export **Threats** (liste des menaces → Export, CSV ou JSON) ou le JSON de détail de la menace. À défaut, l’application affiche l’UUID de l’agent et un utilisateur déduit d’un chemin `\Users\<profil>\`, marqués « Déduit ».
 - **Association manuelle des champs** : si une colonne n’est pas reconnue (ex. « Machine » au lieu de « Endpoint »), associez-la au champ canonique ; la valeur apparaîtra marquée « Qualification manuelle ».
 - **Mode démonstration** : données synthétiques, bannière violette ; impossible de mélanger avec des données réelles (réinitialisez d’abord).
+
+## 2 bis. Verdict & rapport (onglet d’ouverture de chaque incident)
+
+Il répond à trois questions : que s’est-il passé, est-ce grave, que faire.
+
+- **Verdict proposé** : *Malveillant probable*, *Suspect — à confirmer* ou *Faux positif probable*, avec une phrase de synthèse. Un manque de données ne conduit jamais à « faux positif ».
+- **Arguments pour / contre**, pondérés (●) et rattachés aux faits : sévérité et classification SentinelOne, comportements forts (effacement de journaux, ClickFix, persistance, injection…), tactiques MITRE, règles locales, incidents liés ; côté contraire, outil de développement ou agent IA à l’origine, verdict déjà posé dans la console.
+- **Ce qui s’est passé** (chronologie condensée), **Confinement** (processus arrêtés, fichiers en quarantaine, échecs), **Actions recommandées** (Immédiat / Investigation / Clôture), **Questions à poser à l’utilisateur**, **Requêtes Event Search** prêtes à copier.
+- **Copier le ticket Jira** (balisage wiki) / **Copier le mail** / **Télécharger (.txt)** : rapport complet prêt à coller. Il contient le poste et l’utilisateur en clair : pour un envoi hors de l’équipe sécurité, utilisez les rapports pseudonymisés de la vue Rapports.
 
 ## 3. Lire les informations
 
@@ -42,7 +53,8 @@ Par défaut les données personnelles sont **exclues** (pseudonymisation). Véri
 
 - **Exporter le dossier** : chiffré par défaut (phrase de passe ≥ 12 caractères ; perdue = dossier irrécupérable). Un fichier `.sha256` accompagne l’export.
 - **Réimporter** : l’analyse est recalculée depuis les données brutes ; qualifications restaurées.
-- **Effacer la session** en fin de travail. Fermez l’onglet. Supprimez les fichiers téléchargés devenus inutiles selon la politique de l’entreprise.
+- **Sauvegarde automatique chiffrée** (recommandée pour une investigation réelle) : Session → saisissez deux fois une phrase de passe → « Activer ». Chaque modification est chiffrée et enregistrée dans ce navigateur ; la bannière indique l’heure de la dernière sauvegarde. À la réouverture, une bannière propose de **reprendre** la session (phrase de passe) ou de la **supprimer**. Le mode démonstration n’écrase jamais une sauvegarde.
+- **Effacer la session et sa sauvegarde** en fin de travail. Fermez l’onglet. Supprimez les fichiers téléchargés devenus inutiles selon la politique de l’entreprise.
 
 ## 8. Dépannage
 

@@ -4,9 +4,45 @@ import { decodeBytes } from '../../src/parsers/encoding';
 import { checkJsonDepth, parseJsonDocument } from '../../src/parsers/json';
 import { classifyCsv, classifyJson, importFile } from '../../src/parsers/importer';
 import { DEFAULT_LIMITS, clampLimits, HARD_LIMITS } from '../../src/security/limits';
-import { NOW } from '../helpers/pipeline';
+import { NOW, OPTS, file, load } from '../helpers/pipeline';
+import { analyze } from '../../src/application/analyze';
 
 const L = DEFAULT_LIMITS;
+
+const S1_KILL =
+  '"Threat name: demo.exe \r\nThreat ID: 1900000000000000099\r\nMitigation name: Kill\r\nMitigation Status: Success"\r\n' +
+  'Timestamp (UTC),PID,UID,Path,Status\r\n' +
+  '2026-12-22 08:34:01,4242,S-1-5-21-1,C:\\Lab\\demo.exe,Success\r\n' +
+  '2026-12-22 08:34:02,4243,S-1-5-21-1,C:\\Lab\\child.exe,Success\r\n';
+
+describe('CSV — préambule SentinelOne (Kill/Quarantine Report réels)', () => {
+  it('sépare le préambule de l’en-tête, sans lignes irrégulières', () => {
+    const r = parseCsv(S1_KILL, L);
+    expect(r.header).toEqual(['Timestamp (UTC)', 'PID', 'UID', 'Path', 'Status']);
+    expect(r.rows).toHaveLength(2);
+    expect(r.issues).toEqual([]);
+    expect(r.preamble?.['Threat ID']).toBe('1900000000000000099');
+    expect(r.preamble?.['Mitigation name']).toBe('Kill');
+  });
+  it('applique le préambule à chaque enregistrement importé', async () => {
+    const r = await importFile(file('kill_report_for_demo.csv', S1_KILL), 'F1', L, NOW);
+    expect(r.file.kind).toBe('kill-report-csv');
+    expect(r.records).toHaveLength(2);
+    expect(r.records[1]!.data['Threat ID']).toBe('1900000000000000099');
+    expect(r.records[1]!.data['PID']).toBe('4243');
+    expect(r.file.issues.some((i) => i.level === 'warning')).toBe(false);
+  });
+  it('regroupe les lignes d’une même menace en un seul incident', async () => {
+    const { files, records } = await load([file('kill_report_for_demo.csv', S1_KILL)]);
+    const a = analyze(files, records, new Map(), new Set(), OPTS);
+    expect(a.incidents).toHaveLength(1);
+  });
+  it('ne prend pas une cellule unique ordinaire pour un préambule', () => {
+    const r = parseCsv('"titre seul"\r\na,b\r\n1,2\r\n', L);
+    expect(r.preamble).toBeUndefined();
+    expect(r.header).toEqual(['titre seul']);
+  });
+});
 
 describe('CSV', () => {
   it('détecte le séparateur', () => {
